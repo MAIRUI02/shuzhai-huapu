@@ -1,0 +1,203 @@
+/* =========================================================
+ * 东方庭院「花间一卷」
+ * 舞台铺满顶栏以下整屏；花架、长案的尺寸由 --rack / --desk 统一推算。
+ * 画面坐标以 courtyard.jpg（1216 × 930）为准。
+ * ========================================================= */
+#tab-garden .garden-wrap { max-width: none; margin: 0; padding: 0; }
+#tab-garden .yard { display: block; position: relative; }
+#tab-garden .scene {
+  --rack: min(27cqw, 58cqh);
+  --desk: min(17cqw, 36cqh);
+  --feet: calc(134px + 1cqh);            /* 家具落脚线，下方留给照料栏 */
+  width: 100%; height: max(520px, calc(100dvh - 64px));
+  padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
+  position: relative; container-type: size; background: #55705f;
+}
+.scene .backdrop {
+  --h: max(100cqh, 76.48cqw);
+  position: absolute; left: 50%; height: var(--h); aspect-ratio: 1216 / 930;
+  top: max(var(--h) * -.205, 100cqh - var(--h)); transform: translateX(-50%);
+  background: url("assets/scene/courtyard.jpg") center / 100% 100% no-repeat;
+}
+/* 近处压暗、远处透亮，把家具和背景拢在同一束光里 */
+.scene::before, .scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.scene::before { z-index: 1; background:
+  radial-gradient(60% 55% at 50% 34%, #fff6d824, transparent 75%),
+  linear-gradient(transparent 62%, #10241c80); }
+.scene::after { z-index: 4; background: linear-gradient(100deg, transparent 48%, #fff3cf12 56%, transparent 66%); }
+#gate-tree, .garden-lamp, .garden-vine, .garden-water { position: absolute; pointer-events: none; }
+/* 月洞门内框：树长在门外，树冠被门框自然遮住 */
+.scene .gate { position: absolute; left: 31.7%; top: 24.2%; width: 37.2%; height: 48.6%; border-radius: 50%; overflow: hidden; }
+#gate-tree { width: 70%; left: -9%; bottom: 27%; filter: saturate(.85) brightness(.97); }
+#gate-tree .art { height: 100%; }
+#tab-garden .art img { object-position: 50% 100%; }
+.garden-lamp { left: 2.5%; top: -10px; width: min(8cqw, 15cqh); z-index: 2; filter: drop-shadow(0 0 18px #ffdc8866); }
+.garden-vine { left: 22%; top: -1.4cqw; width: 46%; z-index: 2; filter: drop-shadow(0 6px 5px #14241b55); }
+.garden-water {
+  z-index: 2; width: calc(var(--desk) * .56); right: calc(2.2cqw + var(--rack) * 1.03);
+  bottom: calc(var(--feet) + 1cqh); filter: brightness(.94) drop-shadow(0 7px 5px #10201870);
+}
+
+/* ---------- 花架：左右各两层，每层两盆 ---------- */
+.scene .rack {
+  position: absolute; z-index: 2; margin: 0; isolation: auto;
+  width: var(--rack); height: calc(var(--rack) * .8); bottom: var(--feet);
+  background: url("assets/scene/rack-two.png") center / 100% 100% no-repeat;
+}
+.scene .rack.back { left: 2.2cqw; right: auto; }
+.scene .rack.front { right: 2.2cqw; left: auto; }
+.scene .rack::after { display: none; }
+.scene .rack::before {           /* 架脚与石板的接触影 */
+  content: ''; position: absolute; inset: auto 2% -4%; width: auto; height: 11%; z-index: -1;
+  background: radial-gradient(closest-side, #0c1c14a6, transparent); border: 0; border-radius: 0; box-shadow: none;
+}
+.scene .plank { display: none; }
+.scene .pots {
+  position: absolute; inset: -38.2% 5% auto; height: 117.4%; padding: 0;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr); align-items: stretch;
+}
+.scene .slot { position: relative; padding: 0; min-height: 0; min-width: 0; }
+.scene .rack .slot .art {
+  position: absolute; inset: auto 0 0; margin: auto; width: 100%; height: 95%;
+  max-width: none; aspect-ratio: auto; filter: drop-shadow(0 2px 2px #14241b66);
+}
+.scene .slot::before {           /* 盆底落影 */
+  content: ''; position: absolute; inset: auto 12% -2.5%; height: 11%; pointer-events: none;
+  background: radial-gradient(closest-side, #2b1c08a8, transparent);
+}
+.scene .slot.vacant::before { opacity: .45; }
+.scene .rack .slot.vacant .art { height: 30%; opacity: .62; filter: saturate(.7); }
+.scene .slot.vacant:is(:hover, :focus-visible) .art { opacity: 1; }
+.scene .rack .slot.away .art { opacity: 0; pointer-events: none; }
+.scene .rack .slot.away::before { opacity: .28; }
+.scene .rack .slot.away .tag { bottom: 38%; opacity: 1; background: #22342be6; border: 1px solid #d7c08e70; padding: 3px 10px; border-radius: 6px; font-size: 11px; }
+.scene .rack .slot.selected .art { filter: drop-shadow(0 0 5px #ffe7a6) drop-shadow(0 0 12px #ffd773b0); }
+.scene .rack .slot.lifting .art { transform: translateY(-8%); filter: drop-shadow(0 14px 8px #14241b80); }
+.scene .slot:focus-visible, .scene .stump:focus-visible { outline: 2px solid #fffbea; outline-offset: 2px; border-radius: 10px; }
+.scene .slot .tag {
+  bottom: -3%; padding: 1px 9px; border: 0; border-radius: 3px; pointer-events: none; white-space: nowrap;
+  font-size: 12px; color: #fbf4df; background: #22342be0; box-shadow: none; opacity: 0; transition: opacity .18s;
+}
+.scene .slot:is(:hover, :focus-visible, .selected, .away) .tag { opacity: 1; }
+.scene .slot.vacant .tag {
+  opacity: 1; bottom: 34%; padding: 0; width: 28px; line-height: 28px; border-radius: 50%; font-size: 18px;
+}
+.scene.moving .slot { outline: 1px dashed #fff6d8b0; outline-offset: -4px; border-radius: 8px; }
+
+/* ---------- 长案主位 ---------- */
+.scene #stump-area {
+  position: absolute; z-index: 3; inset: auto auto calc(var(--feet) - 14px) 50%; transform: translateX(-50%);
+  width: var(--desk); margin: 0; --pot: calc(var(--desk) * .84);
+}
+.scene #stump-area::before {
+  content: ''; position: absolute; inset: auto -6% -4%; height: 14%;
+  background: radial-gradient(closest-side, #0c1c14b0, transparent); pointer-events: none;
+}
+.scene .stump { position: relative; width: 100%; }
+.scene .stump-base { aspect-ratio: 426 / 265; }
+.scene .stump-plant { margin-bottom: calc(var(--desk) * -.095); }
+.scene .stump-plant .art { aspect-ratio: 1; filter: drop-shadow(0 4px 3px #14241b80); }
+.scene .stump.selected .stump-base { filter: none; }
+.scene .stump.selected .stump-plant .art { filter: drop-shadow(0 4px 3px #14241b80) drop-shadow(0 0 14px #ffe19a90); }
+.scene .plaque {
+  position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%);
+  width: max-content; max-width: 112%; margin: 0; padding: 2px 12px; border: 0; border-radius: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; color: #fbf4df; background: #22342be0; box-shadow: none;
+}
+
+/* ---------- 庭中菜单：器物本身就是按钮 ---------- */
+#tab-garden .side-menu {
+  position: absolute; z-index: 5; top: 14px; right: 2.2vw; display: flex; flex-direction: row; gap: 10px;
+}
+#tab-garden .side-menu button {
+  display: grid; justify-items: center; gap: 3px; width: 76px; min-height: 0; padding: 0; margin: 0;
+  background: none; border: 0; box-shadow: none; outline-offset: 3px; font-size: 13px; color: #fbf4df;
+}
+#tab-garden .side-menu button::before, #tab-garden .side-menu button::after { display: none; }
+.side-menu img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 3px 3px #14241b80); transition: transform .2s; }
+.side-menu button:hover img { transform: translateY(-3px); }
+.side-menu .menu-name, .scene #garden-sample {
+  padding: 1px 9px; border: 0; border-radius: 3px; background: #22342be0; color: #fbf4df; white-space: nowrap;
+}
+.side-menu button.on .menu-name { background: #f6e6b8; color: #2c3d32; }
+.scene #garden-sample {
+  position: absolute; z-index: 5; top: 20px; left: calc(4.5% + min(8cqw, 15cqh)); right: auto;
+  font-size: 13px; padding: 5px 12px; cursor: pointer;
+}
+.scene #garden-sample:hover { background: #22342b; }
+.scene #garden-sample:focus-visible { outline: 2px solid #fffbea; }
+.scene.preview :is(.slot, .stump) { cursor: default; }
+
+/* ---------- 照料栏 ---------- */
+.garden-hud {
+  position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: min(1040px, 100% - 32px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding-bottom: 4px;
+}
+#tab-garden .plant-card { margin: 0; padding-block: 10px; min-width: 0; }
+#tab-garden .plant-head { flex-wrap: wrap; }
+#tab-garden .jump-book { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--accent, #7d5220); text-decoration: underline dotted; cursor: pointer; }
+#tab-garden .jump-book:hover { color: var(--seal, #8f3629); }
+#tab-garden .tools { padding: 0; gap: 8px; }
+#tab-garden .tool { width: 64px; }
+#tab-garden .tool-icon {
+  display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto; padding: 5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #fffdf4, #e6e4cd 78%); border: 1px solid #a9a583;
+  box-shadow: inset 0 0 0 3px #fffdf4, inset 0 0 0 4px #7d977f80, 0 3px 7px #0f201766;
+}
+.tool-icon img { width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0; }
+#tab-garden .tool-name { display: block; width: max-content; margin: 3px auto 0; padding: 0 7px; border-radius: 3px; font-size: 12px; color: #fbf4df; background: #22342be0; }
+#tools[hidden] { display: none !important; }
+.scene.preview ~ .garden-hud { grid-template-columns: auto; justify-content: center; }
+
+/* ---------- 庭院以下：石阶与名片 ---------- */
+.garden-below {
+  overflow-x: clip;
+  border-top: 6px solid #7f907f; box-shadow: inset 0 14px 16px -10px #0c1c14b0;
+  padding: 34px 16px 48px; background: #466555 url("assets/scene/paving.jpg") center / cover;
+}
+.garden-below > * { max-width: 920px; margin-inline: auto; }
+.portrait:has(img[src="assets/scene/frame.png"]) .face { inset: 14% 12% 18%; }
+
+/* 名片角饰：团扇（放入 corner.png 仍优先；星塔魔典保留罗盘） */
+html:not([data-theme="grimoire"]) .corner-decor { width: 92px; height: 132px; top: 26px; right: -22px; }
+html:not([data-theme="grimoire"]) .corner-decor .art:not(:has(img)) { background: url("assets/scene/fan-tassel.png") center / contain no-repeat; }
+html:not([data-theme="grimoire"]) .corner-decor .art:not(:has(img)) svg { display: none; }
+
+/* ---------- 窄屏：两架并立，长案在前，照料栏落到画面下方 ---------- */
+@media (max-width: 860px) {
+  #tab-garden .scene {
+    --rack: min(48cqw, 34cqh); --desk: min(40cqw, 25cqh); --feet: 31cqh;
+    height: clamp(480px, 100dvh - 340px, 150vw);
+  }
+  .scene .rack.back { left: 1cqw; } .scene .rack.front { right: 1cqw; }
+  .scene #stump-area { bottom: 2cqh; }
+  .garden-water { width: 24cqw; max-width: 130px; right: 3cqw; bottom: 5cqh; }
+  .garden-vine { left: 10%; width: 90%; top: -8px; opacity: .95; }
+  .garden-lamp { display: none; }
+  #tab-garden .side-menu { top: 8px; left: 8px; right: 8px; justify-content: space-around; gap: 2px; }
+  #tab-garden .side-menu button { flex: 0 1 72px; font-size: 12px; }
+  .side-menu img { width: 42px; height: 42px; }
+  .side-menu .menu-name { padding-inline: 6px; }
+  .scene #garden-sample { top: auto; bottom: 5cqh; left: 3cqw; font-size: 12px; min-height: 36px; padding: 4px 9px; }
+  .scene .plaque { font-size: 12px; }
+  .garden-hud {
+    position: static; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    padding: 12px 10px 14px; background: #466555 url("assets/scene/paving.jpg") center / cover;
+  }
+  #tab-garden .tools { justify-content: space-around; }
+  #tab-garden .plant-card { padding: 9px 12px; }
+  #tab-garden .plant-head { gap: 6px; }
+  .garden-below { padding-inline: 10px; }
+  html:not([data-theme="grimoire"]) .corner-decor { width: 58px; height: 84px; top: 14px; right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .side-menu img, .scene .slot .tag { transition: none; } }
+
+#tab-garden .side-menu button { border: 0 !important; box-shadow: none !important; outline-color: #fffbea; }
+#tab-garden .side-menu button:not(:focus-visible) { outline: 0 !important; }
+/* 细节：提示条让开照料栏；空位加亮圈；千禧甜窗标题栏较高 */
+body:has(#tab-garden.active) #toast { bottom: 136px; }
+.scene .slot.vacant .tag { box-shadow: 0 0 0 1.5px #fbf4dfb0; }
+@media (min-width: 861px) { html[data-theme="y2kpink"] #tab-garden .scene { --feet: calc(148px + 1cqh); } }
+@media (max-width: 520px) { #tab-garden .plant-card small { font-size: 12px; } }

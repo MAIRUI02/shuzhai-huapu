@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22342b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="书斋花圃">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <title>书斋花圃 · 沉浸阅读器</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="skins.css">
+  <link rel="stylesheet" href="courtyard.css">
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</head>
+<body data-tab="read">
+  <!-- 占位图共用的渐变 -->
+  <svg id="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-badge" x1="0" y1="0" x2=".4" y2="1">
+        <stop offset="0" stop-color="#f1dca6"/><stop offset=".55" stop-color="#c9a866"/><stop offset="1" stop-color="#93713a"/>
+      </linearGradient>
+      <radialGradient id="g-leaf" cx=".35" cy=".3" r=".75">
+        <stop offset="0" stop-color="#a9c08d"/><stop offset=".6" stop-color="#739266"/><stop offset="1" stop-color="#4d6b4a"/>
+      </radialGradient>
+      <linearGradient id="g-trunk" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#a67f56"/><stop offset="1" stop-color="#654629"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div id="bg-layer" aria-hidden="true"><div id="bg-img"></div><div id="bg-veil"></div></div>
+
+  <header class="topbar">
+    <div class="brand">书斋花圃</div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="read">阅读</button>
+      <button class="tab" data-tab="garden">书斋花圃</button>
+      <button class="tab" data-tab="cards">名场面卡册</button>
+      <button class="tab" data-tab="chars">角色卡</button>
+    </nav>
+    <div class="wallet">
+      <span title="书币：读书、收藏都会得到，可在花坊商店兑换"><i class="ic coin" aria-hidden="true"></i><span class="sr-only">书币</span><b id="w-coins">0</b></span>
+      <span title="雨露：每读完一段得一滴，浇花用"><i class="ic dew" aria-hidden="true"></i><span class="sr-only">雨露</span><b id="w-dew">0</b></span>
+      <span title="阳光：每读满 200 字得一份，晒花用"><i class="ic sun" aria-hidden="true"></i><span class="sr-only">阳光</span><b id="w-sun">0</b></span>
+      <span title="爱心：收藏名场面、写批注可得，修剪用"><i class="ic love" aria-hidden="true"></i><span class="sr-only">爱心</span><b id="w-love">0</b></span>
+      <span title="营养：读完一章可得，施肥用"><i class="ic food" aria-hidden="true"></i><span class="sr-only">营养</span><b id="w-food">0</b></span>
+    </div>
+    <button type="button" class="btn ghost small skin-entry" data-skins title="美化管理" aria-label="美化管理">
+      <i class="ic brush" aria-hidden="true"></i><span>美化</span>
+    </button>
+    <button type="button" class="user-entry" id="user-entry" title="书斋名片">
+      <span class="user-name" id="user-name"></span>
+      <span class="portrait mini" id="user-avatar"></span>
+    </button>
+  </header>
+
+  <!-- ===== 阅读 ===== -->
+  <main id="tab-read" class="panel active">
+    <div class="read-head">
+      <div class="toolbar">
+        <button class="btn ghost" id="btn-toc" title="目录（T）">☰ 目录</button>
+        <label class="btn primary">导入
+          <input type="file" id="file-input" accept=".txt,.epub,text/plain,application/epub+zip" hidden>
+        </label>
+        <button class="btn ghost" id="btn-readest" data-readest title="和 Readest 互相搬书、对进度">Readest</button>
+        <select id="book-select" title="书架"></select>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="btn-zen" title="沉浸模式（Z）">沉浸</button>
+        <button class="btn ghost" id="btn-settings" aria-controls="settings">排版</button>
+      </div>
+    </div>
+
+    <article class="reader" id="reader">
+      <div id="page-bg" aria-hidden="true"><div id="page-img"></div><div id="page-veil"></div></div>
+      <div id="chapter-hint" aria-live="polite"></div>
+      <h1 id="book-title"></h1>
+      <div class="flow"><i id="glide" aria-hidden="true" hidden></i><div id="paragraphs"></div></div>
+    </article>
+
+    <button type="button" class="btn small" id="btn-back" hidden></button>
+    <footer class="progress" id="progress" hidden>
+      <button class="btn ghost" id="btn-prev">↑ 上一段</button>
+      <div class="bar"><i id="progress-fill"></i></div>
+      <span id="progress-text"></span>
+      <span id="progress-today"></span>
+      <button class="btn" id="btn-next">下一段 ↓</button>
+    </footer>
+  </main>
+
+  <!-- ===== 排版与书房管理浮层 ===== -->
+  <aside class="settings" id="settings" aria-label="排版与管理" hidden>
+    <div class="settings-head"><b>排版</b><span class="spacer"></span><button class="btn ghost small" id="btn-settings-close">收起</button></div>
+
+    <section>
+      <h4>纸色</h4>
+      <div class="swatches" id="swatches"></div>
+      <div class="inline">
+        <label>主题
+          <select id="set-theme">
+            <option value="paper">宣纸</option>
+            <option value="moss">墨绿</option>
+            <option value="night">深夜</option>
+          </select>
+        </label>
+        <label>自定义 <input type="color" id="set-bg"></label>
+        <button class="btn ghost small" id="btn-bg-reset">跟随主题</button>
+      </div>
+    </section>
+
+    <section>
+      <h4>字体与版式</h4>
+      <label class="field">字体
+        <select id="set-font">
+          <option value="song">宋体</option>
+          <option value="kai">楷体</option>
+          <option value="fangsong">仿宋</option>
+          <option value="hei">黑体</option>
+        </select>
+      </label>
+      <div class="inline">
+        <input type="text" id="set-localFont" placeholder="本机字体名，如 KingHwa_OldSong">
+        <button class="btn ghost small" id="btn-local-font">应用</button>
+        <label class="btn ghost small" title="可以一次选几款，传过的都会留在上面的列表里">上传字体
+          <input type="file" id="font-input" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+        </label>
+        <button class="btn ghost small" id="btn-font-del" hidden>移除这款</button>
+      </div>
+        <label class="field">字号<input type="range" id="set-size" min="14" max="30" step="1"><output id="out-size"></output></label>
+        <label class="field">行距<input type="range" id="set-line" min="1.4" max="2.8" step="0.1"><output id="out-line"></output></label>
+        <label class="field">段距<input type="range" id="set-paraGap" min="0" max="2.4" step="0.1"><output id="out-paraGap"></output></label>
+        <label class="field">字距<input type="range" id="set-letter" min="0" max="0.2" step="0.01"><output id="out-letter"></output></label>
+        <label class="field">版心<input type="range" id="set-width" min="480" max="1600" step="20"><output id="out-width"></output></label>
+        <div class="checks">
+          <label title="纸面铺满整个窗口，往下读时工具条自动收起"><input type="checkbox" id="set-spread">铺满整页</label>
+          <label><input type="checkbox" id="set-justify">两端对齐</label>
+          <label><input type="checkbox" id="set-indent">首行缩进</label>
+        </div>
+    </section>
+
+    <section>
+      <h4>阅读辅助</h4>
+      <div class="checks">
+          <label title="滑到哪段亮哪段，别的淡出；滑过就算读过"><input type="checkbox" id="set-lyric">歌词式淡入淡出</label>
+          <label title="周围的段落再暗一些"><input type="checkbox" id="set-spotlight">聚光灯聚焦</label>
+          <label><input type="checkbox" id="set-dialog">对话高亮</label>
+          <label><input type="checkbox" id="set-sound">轻音效</label>
+      </div>
+    </section>
+
+    <section>
+      <h4>书页背景</h4>
+      <div class="page-picks" id="page-picks"></div>
+      <div class="inline">
+        <input type="file" id="bg-input" accept="image/*" multiple hidden>
+        <button class="btn ghost small" id="btn-pages-back" hidden></button>
+        <label>铺在 <select id="set-bgScope"><option value="page">书页里</option><option value="window">整个页面</option></select></label>
+      </div>
+      <div class="checks">
+          <label><input type="checkbox" id="set-bgTile">小图平铺</label>
+          <label><input type="checkbox" id="set-card">纸张卡片底</label>
+      </div>
+        <label class="field">上下位置<input type="range" id="set-pageY" min="0" max="100" step="5"><output id="out-pageY"></output></label>
+        <label class="field">遮罩浓度<input type="range" id="set-veil" min="0" max="100" step="5"><output id="out-veil"></output></label>
+        <label class="field">图片亮度<input type="range" id="set-bright" min="30" max="130" step="5"><output id="out-bright"></output></label>
+    </section>
+
+    <section>
+      <h4>书房管理</h4>
+      <div class="inline">
+        <button class="btn ghost small" id="btn-export" title="字体文件较大，只带正在用的那一款">导出存档</button>
+        <label class="btn ghost small">导入存档
+          <input type="file" id="save-input" accept=".json,application/json" hidden>
+        </label>
+        <button class="btn ghost small" data-readest>Readest 往来</button>
+        <button class="btn ghost small danger" id="btn-remove-book">移出当前书籍</button>
+      </div>
+    </section>
+  </aside>
+
+  <button id="zen-exit" title="退出沉浸（Z / Esc）">退出沉浸</button>
+
+  <div id="toc-mask"></div>
+  <aside class="drawer" id="toc" aria-label="章节目录">
+    <div class="drawer-head">
+      <b>目录</b><small class="muted" id="toc-note"></small>
+      <span class="spacer"></span>
+      <button class="btn ghost small" id="btn-toc-close">收起</button>
+    </div>
+    <ol id="toc-list"></ol>
+  </aside>
+
+  <!-- ===== 花圃与成长 ===== -->
+  <main id="tab-garden" class="panel">
+    <div class="garden-wrap">
+      <div class="yard">
+        <div class="scene">
+          <div class="backdrop" aria-hidden="true"><div class="gate"><div id="gate-tree"></div></div></div>
+          <img class="garden-vine" src="assets/scene/vine-clean.png" alt="">
+          <img class="garden-lamp" src="assets/scene/lantern.png" alt="">
+          <img class="garden-water" src="assets/scene/water-stand.png" alt="">
+          <div class="rack back">
+            <div class="pots" id="shelf-back"></div>
+            <div class="plank"></div>
+          </div>
+          <div class="rack front">
+            <div class="pots" id="shelf-front"></div>
+            <div class="plank"></div>
+          </div>
+          <div id="stump-area"></div>
+          <button id="garden-sample" type="button" aria-pressed="false">预览满园</button>
+        </div>
+        <nav class="side-menu">
+          <button data-open="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5h-19z"/><path d="M2.5 9a2.4 2.4 0 0 0 4.75 0 2.4 2.4 0 0 0 4.75 0 2.4 2.4 0 0 0 4.75 0 2.4 2.4 0 0 0 4.75 0M5 12v8h14v-8M10 20v-5h4v5"/></svg><span class="menu-name">商店</span></button>
+          <button data-open="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5z"/><path d="M7 10c0-8 10-8 10 0M9 13.5v3M12 13.5v3M15 13.5v3"/></svg><span class="menu-name">我的物品</span></button>
+          <button data-open="dex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4 6 4 3 5v14c3-1 6.500-1 9 1 2.500-2 6-2 9-1V5c-3-1-6.500-1-9 1v14"/></svg><span class="menu-name">花坊图鉴</span></button>
+          <button id="btn-move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="menu-name">移动换位</span></button>
+        </nav>
+        <div class="garden-hud">
+          <div class="plant-card" id="plant-card"></div>
+          <div class="tools" id="tools"></div>
+        </div>
+      </div>
+
+      <div class="garden-below">
+
+      <section class="namecard" id="namecard" aria-label="书斋名片">
+        <button type="button" class="cover" id="card-cover" aria-label="更换名片背景" hidden><span>换背景</span></button>
+        <div class="corner-decor" id="corner-decor" aria-hidden="true"></div>
+        <label class="portrait large" title="点击更换头像">
+          <span class="portrait-slot" id="card-avatar"></span>
+          <span class="portrait-hint">换头像</span>
+          <input type="file" id="avatar-input" accept="image/*" class="sr-only" aria-label="上传头像">
+        </label>
+        <button type="button" class="btn ghost small" id="btn-avatar-reset" hidden>恢复默认头像</button>
+        <div class="name-row">
+          <input type="text" id="nickname" maxlength="12" aria-label="读者昵称" title="点击修改昵称" autocomplete="off" spellcheck="false">
+          <span class="pinned" id="pinned-badges"></span>
+        </div>
+        <button type="button" id="active-title" class="active-title"></button>
+        <p class="card-meta">入斋 <span id="joined-at"></span><span aria-hidden="true">　·　</span>最近阅读 <span id="last-read"></span><span aria-hidden="true">　·　</span><span>累计阅读 <b id="read-days">0</b> 天</span></p>
+        <div class="tally">
+          <h3><i aria-hidden="true"></i>书斋积累<i aria-hidden="true"></i></h3>
+          <dl>
+            <div><dd id="t-chars">0</dd><dt>已读字数</dt></div>
+            <div><dd id="t-scenes">0</dd><dt>名场面</dt></div>
+            <div><dd id="t-bloom">0</dd><dt>盛开盆栽</dt></div>
+            <div><dd id="t-paras">0</dd><dt>已读段数</dt></div>
+          </dl>
+        </div>
+        <div class="card-tools">
+          <button type="button" class="btn small" id="btn-pendants">挂件墙 · <span id="worn-frame"></span></button>
+          <button type="button" class="btn small" id="btn-covers">名片背景</button>
+          <button type="button" class="btn small" id="btn-report">生成阅读战报</button>
+          <button type="button" class="btn small ghost" data-skins>美化</button>
+        </div>
+      </section>
+
+      <div class="profile-row">
+        <section class="box profile">
+          <div id="level-name"></div>
+          <div id="tree"></div>
+          <div class="bar"><i id="tree-fill"></i></div>
+          <small id="tree-text"></small>
+        </section>
+        <section class="box">
+          <h3>读者属性</h3>
+          <dl class="stats">
+            <div><dt>专注值</dt><dd id="s-focus">0</dd></div>
+            <div><dt>博识值</dt><dd id="s-erudition">0</dd></div>
+            <div><dt>洞察力</dt><dd id="s-insight">0</dd></div>
+          </dl>
+          <small class="muted stat-perk" id="stat-perk"></small>
+        </section>
+        <section class="box">
+          <h3>徽章</h3>
+          <div class="badges" id="badges"></div>
+          <small class="muted badge-tip">点亮的徽章可佩戴到名片，至多四枚</small>
+        </section>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- ===== 名场面卡册 ===== -->
+  <main id="tab-cards" class="panel">
+    <div class="deck-bar">
+      <button type="button" class="btn primary" id="btn-pick">随机拾一笺</button>
+      <label>书目 <select id="card-filter"></select></label>
+    </div>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <dialog id="garden-dialog">
+    <h3 id="dialog-title"></h3>
+    <p class="muted" id="dialog-hint"></p>
+    <div class="items" id="dialog-items"></div>
+    <form method="dialog"><button class="btn ghost">关闭</button></form>
+  </dialog>
+
+  <dialog id="covers" class="wide" aria-labelledby="covers-title">
+    <h3 id="covers-title">名片背景</h3>
+    <div class="cover-view" id="cover-view"></div>
+    <label class="cover-y" id="cover-y-row">上下位置 <input type="range" id="cover-y" min="0" max="100"></label>
+    <div class="cover-list" id="cover-list"></div>
+    <p class="muted">可上传自己的图片，横图、宽 1840 像素以上最清晰。图片只存在这台电脑上，会随存档一起导出。</p>
+    <div class="dialog-actions">
+      <label class="btn primary">上传本地图片<input type="file" id="cover-input" accept="image/*" class="sr-only"></label>
+      <button type="button" class="btn ghost" id="btn-cover-del">删除我的图片</button>
+      <form method="dialog"><button class="btn ghost">合上</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="pendants" class="wide" aria-labelledby="pendants-title">
+    <div class="pendant-head">
+      <h3 id="pendants-title">挂件墙</h3>
+      <label><input type="checkbox" id="set-motion"> 动效</label>
+    </div>
+    <div class="pendant-stage">
+      <div class="portrait show"><span class="portrait-slot" id="pendant-view"></span></div>
+      <div class="pendant-info">
+        <b id="pendant-name"></b>
+        <p id="pendant-verse"></p>
+        <small id="pendant-how"></small>
+        <div class="dialog-actions">
+          <button type="button" class="btn primary" id="btn-wear"></button>
+          <button type="button" class="btn" id="btn-takeoff">摘下，只留头像</button>
+          <form method="dialog"><button class="btn ghost">合上</button></form>
+        </div>
+      </div>
+    </div>
+    <div class="pendant-list" id="pendant-list"></div>
+    <p class="muted pendant-foot">不喜欢的，把鼠标移上去点 × 移走。<button type="button" class="btn small ghost" id="btn-frames-back" hidden></button></p>
+  </dialog>
+
+  <dialog id="titles" class="wide" aria-labelledby="titles-title">
+    <h3 id="titles-title">称号</h3>
+    <div class="title-hero" id="title-hero"></div>
+    <div class="chips" id="title-tabs" role="group" aria-label="称号分类"></div>
+    <div id="title-list"></div>
+    <form method="dialog" class="dialog-actions"><button class="btn ghost">合上</button></form>
+  </dialog>
+
+  <dialog id="pick" aria-label="拾一笺">
+    <blockquote id="pick-text"></blockquote>
+    <p id="pick-note"></p>
+    <p class="muted" id="pick-source"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="btn-pick-again">再拾一笺</button>
+      <form method="dialog"><button class="btn ghost">合上</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="finish" aria-labelledby="finish-title">
+    <div class="finish-head" tabindex="-1" autofocus>
+      <h3 id="finish-title">本书已结业</h3>
+      <p id="finish-book"></p>
+      <span class="seal-stamp">已阅毕</span>
+    </div>
+    <dl id="finish-facts"></dl>
+    <p class="muted" id="finish-reward"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="btn-finish-report">生成阅读战报</button>
+      <form method="dialog"><button class="btn ghost">收下</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="report" aria-label="阅读战报">
+    <img id="report-image" alt="阅读战报预览">
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="btn-report-save">下载图片（PNG）</button>
+      <form method="dialog"><button class="btn ghost">关闭</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="skins" class="wide" aria-labelledby="skins-title">
+    <div class="skins-head">
+      <h3 id="skins-title">美化管理</h3>
+      <input type="text" id="skin-search" placeholder="按皮肤名搜索" aria-label="按皮肤名搜索">
+      <button type="button" class="btn small danger" id="btn-skin-default">恢复默认（急救）</button>
+      <button type="button" class="btn small danger" id="btn-skin-off">禁用自定义 CSS</button>
+      <button type="button" class="btn small" id="btn-skin-undo">回滚上一套</button>
+      <form method="dialog"><button class="btn small ghost">关闭</button></form>
+    </div>
+    <div class="chips" id="skin-cats" role="group" aria-label="皮肤分类"></div>
+    <div class="skin-grid" id="skin-grid"></div>
+    <div class="skins-foot">
+      <button type="button" class="btn small" id="btn-skin-random">随机换一套</button>
+      <button type="button" class="btn small" id="btn-skin-new">新建自定义 CSS</button>
+      <label class="btn small ghost">导入皮肤(.css/.json)<input type="file" id="skin-input" accept=".css,.json" class="sr-only"></label>
+    </div>
+  </dialog>
+
+  <dialog id="skin-editor" class="wide" aria-labelledby="editor-title">
+    <h3 id="editor-title"></h3>
+    <div class="editor-row">
+      <label>名称 <input type="text" id="skin-name" maxlength="16" placeholder="我的皮肤"></label>
+      <label>分类 <select id="skin-cat"></select></label>
+      <button type="button" class="btn small ghost" id="btn-skin-template">一键填入变量模板</button>
+    </div>
+    <textarea id="skin-css" rows="14" spellcheck="false" aria-label="CSS 内容" placeholder=":root { --bg: #eef0e6; }"></textarea>
+    <p class="muted">样式坏了按 Alt+Shift+R，或点页面顶部的停用按钮。远程地址与 @import 会被忽略。</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="btn-skin-save">保存并启用</button>
+      <button type="button" class="btn" id="btn-skin-preview">预览应用</button>
+      <button type="button" class="btn danger" id="btn-editor-default">恢复默认皮肤</button>
+      <form method="dialog"><button class="btn ghost">关闭</button></form>
+    </div>
+  </dialog>
+
+  <div id="corner">
+    <div id="gain" aria-live="polite"></div>
+    <div id="slips" aria-live="polite"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="epub.js"></script>
+  <script src="art.js"></script>
+  <script src="skins.js"></script>
+  <script src="sound.js"></script>
+  <script src="garden.js"></script>
+  <script src="titles.js"></script>
+  <script src="pendants.js"></script>
+  <script src="covers.js"></script>
+  <script src="profile.js"></script>
+  <script src="rituals.js"></script>
+  <script src="report.js"></script>
+  <script src="reading.js"></script>
+  <script src="pages.js"></script>
+  <script src="ai.js"></script>
+  <script src="characters.js"></script>
+  <script src="studio.js"></script>
+  <script src="readest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

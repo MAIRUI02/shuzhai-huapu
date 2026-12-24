@@ -1,0 +1,13 @@
+# 本地备份与开发记录（不随部署公开）
+_backup_v*/
+_codex_*.txt
+HANDOFF.md
+.claude/
+
+# 本地辅助脚本
+*.py
+
+# 授权未核实的 Pinterest 素材（仅限本地个人自用，勿推公开仓库）
+assets/skins/lace-cream/
+
+Microsoft/
