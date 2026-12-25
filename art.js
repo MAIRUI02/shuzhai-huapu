@@ -5,7 +5,8 @@
  * 把图片按 imagePath 放进 assets/ 即自动替换占位图；
  * 文件不存在时继续显示 SVG。
  * ========================================================= */
-const stagePaths = id => [1, 2, 3, 4].map(n => ({ imagePath: `assets/plants/${id}/stage-${n}.png` }));
+/* 花圃用柔负片版；原色原图在 assets/plants/<id>/stage-N.png，想换回把 plants-soft 改成 plants、webp 改成 png */
+const stagePaths = id => [1, 2, 3, 4].map(n => ({ imagePath: `assets/plants-soft/${id}/stage-${n}.webp` }));
 
 const SPECIES = {
   bamboo:   { name: '清心墨竹', price: 20, color: '#5f7a5a', pot: ['#7f98a3', '#5d7681'], need: [20, 40, 70],  stages: stagePaths('bamboo') },

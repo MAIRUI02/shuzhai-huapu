@@ -12,6 +12,7 @@ const COVERS = [
   { id: 'golden-hall', name: '金銮月夜' }, { id: 'hibiscus', name: '芙蓉旧绢' },
   { id: 'rose-tea', name: '玫瑰茶会' }, { id: 'rose-court', name: '蔷薇庭院' },
   { id: 'y2k-desk', name: '少女桌面' },
+  { id: 'taisho-window', name: '竹窗剪影' }, { id: 'ink-sakura', name: '墨夜樱枝' },
   { id: 'goldfish-pond', name: '一池金鱼' }, { id: 'moon-phases', name: '月相古图' },
   // paper：透明底的图，换到别的皮肤时垫的纸色
   { id: 'red-thread', name: '飞鸟衔红线', paper: '#fafaf8' }, { id: 'bare-boughs', name: '枯枝诗稿', paper: '#f8f7f4' },

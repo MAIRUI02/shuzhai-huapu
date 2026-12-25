@@ -18,6 +18,8 @@ const SKINS = [
   { id: 'afterglow',  name: '蓝夜余辉', tag: '暗夜', cats: ['暗夜'],         bg: '#121a3c' },
   { id: 'y2kpink',    name: '千禧甜窗', tag: 'Y2K',  cats: ['Y2K'],          bg: '#fff8fa', cover: 'y2k-desk' },
   { id: 'goldfish',   name: '金鳞旧梦', tag: '梦核', cats: ['梦核'],         bg: '#f2faf5', cover: 'goldfish-pond' },
+  { id: 'taisho',     name: '大正风', tag: '复古', cats: ['复古'],         bg: '#e6dcc0', cover: 'taisho-window' },
+  { id: 'sakuraink',  name: '墨樱',   tag: '暗夜', cats: ['暗夜', '古风'], bg: '#151112', cover: 'ink-sakura' },
   { id: 'sonnet-rose', name: '十四行诗 · 玫瑰', tag: '复古', cats: ['复古'], bg: '#fffcfb' },
 ];
 const SKIN_CATS = ['全部', '古风', '复古', '梦核', 'Y2K', '暗夜', '自用'];

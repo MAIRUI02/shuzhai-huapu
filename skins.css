@@ -905,7 +905,7 @@ body.zen #world-explore-badge { visibility: hidden; }
 /* >>> 金鳞旧梦 · 雾蓝信笺 · 褪色旧诗 · 星塔魔典 >>>
    图在 assets/skins/<id>/ui/，封面在 assets/covers/；插画由 _drafts/four-skins/art/ 里的脚本画成。
    页面大图写在 --deco：禅模式、自己设了书页背景时会自动收起。 */
-html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"]) {
+html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"], [data-theme="taisho"], [data-theme="sakuraink"]) {
   --gutter: max(80px, calc((100vw - var(--read-width, 680px)) / 2));   /* 正文两侧的留白 */
   .tab { position: relative; overflow: visible; }
   .tab.active { border-color: transparent; }
@@ -935,8 +935,8 @@ html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedvers
   :is(#tab-chars, #tab-cards) { position: relative; z-index: 1; }
 }
 @media (min-width: 1100px) {
-  html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"]) body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::before,
-  html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"]) body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::after {
+  html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"], [data-theme="taisho"], [data-theme="sakuraink"]) body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::before,
+  html:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"], [data-theme="taisho"], [data-theme="sakuraink"]) body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::after {
     content: ""; position: fixed; z-index: 1; pointer-events: none; background: center / contain no-repeat;
   }
 }
@@ -1203,7 +1203,7 @@ html[data-theme="grimoire"] .garden-below { border-top: 1px solid var(--gold); b
 }
 
 /* 美化管理里的四张小样：用小图，不载大图 */
-.skin-preview:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"])::before { background: none; }
+.skin-preview:is([data-theme="goldfish"], [data-theme="laceblue"], [data-theme="fadedverse"], [data-theme="grimoire"], [data-theme="taisho"], [data-theme="sakuraink"])::before { background: none; }
 .skin-preview[data-theme="goldfish"] { background: url("assets/skins/goldfish/ui/mini.webp") center / cover; }
 .skin-preview[data-theme="laceblue"] { background: url("assets/skins/laceblue/ui/mini.webp") center / cover; }
 .skin-preview[data-theme="fadedverse"] { background: url("assets/skins/fadedverse/ui/mini.webp") center / cover; }
@@ -1213,3 +1213,102 @@ html[data-theme="grimoire"] .garden-below { border-top: 1px solid var(--gold); b
 .skin-preview[data-theme="fadedverse"] .m-card { outline: 1px solid #c9513f; outline-offset: -5px; }
 .skin-preview[data-theme="grimoire"] .m-card { border-color: #d9b566; outline: 1px solid rgba(217, 181, 102, .6); outline-offset: -5px; }
 /* <<< 金鳞旧梦 · 雾蓝信笺 · 褪色旧诗 · 星塔魔典 <<< */
+
+/* 大正风、墨樱（薄樱鬼参考）皮肤。装饰图为原创手绘；共用结构见上面的 html:is(...) 列表 */
+html[data-theme="taisho"] {
+  --bg: #e6dcc0; --sheet: #f4eedc; --surface: #f6f0df; --raised: #faf6e9; --ink: #332a1b; --muted: #5d5138; --line: #b3a476;
+  --accent: #56602f; --accent-ink: #fbf6e4; --seal: #9d3f33; --glow: rgba(168, 144, 80, .2); --field: #fbf8ec;
+  --icon: var(--accent); --radius: 3px; --card-shadow: 0 10px 24px rgba(52, 38, 18, .28);
+  --page-bg: url("assets/skins/taisho/ui/yaga.webp"); --page-bg-size: 164px 200px;
+  --scene-bg: linear-gradient(#cfc7a0, #b9bd8e 55%, #8a8c5e);
+  --icons: url("assets/icons/taisho.svg"); --plates: url("assets/titles/taisho.svg"); --tag-dark: #2d261b; --tag-light: #f2ead2; --tag-gold: #c9b068;
+  --m-paper: #f2ead2; --m-ink: #3a2e1c; --m-mark: #a8483a; --plank: #8a6a40; --plank-dark: #4d3a22;
+  --p1: url("assets/skins/taisho/ui/p1.webp"); --p2: url("assets/skins/taisho/ui/p2.webp"); --p3: url("assets/skins/taisho/ui/p3.webp"); --p4: url("assets/skins/taisho/ui/p4.webp"); --p5: url("assets/skins/taisho/ui/p5.webp"); --p6: url("assets/skins/taisho/ui/p6.webp");
+  /* 中间一张米色纸，两边露出箭羽墙纸；上沿蕾丝、下沿市松 */
+  --deco: url("assets/skins/taisho/ui/lace.webp") 0 0 / 1020px 40px repeat-x, url("assets/skins/taisho/ui/check.webp") 0 100% / 403px 44px repeat-x,
+    linear-gradient(90deg, transparent max(10px, 50% - 620px), #2d261b 0 max(14px, 50% - 616px), #efe7cf 0 min(100% - 14px, 50% + 616px), #2d261b 0 min(100% - 10px, 50% + 620px), transparent 0);
+}
+html[data-theme="sakuraink"] {
+  color-scheme: dark;
+  --bg: #151112; --sheet: #1c1718; --surface: #221c1e; --raised: #2b2426; --ink: #f1e7e7; --muted: #c2b0b3; --line: #54444a;
+  --accent: #e7b9be; --accent-ink: #2a181c; --seal: #e8848f; --glow: rgba(231, 185, 190, .14); --field: #2b2426;
+  --icon: var(--accent); --radius: 3px; --card-shadow: 0 12px 30px rgba(0, 0, 0, .55);
+  --page-bg: linear-gradient(#151112, #151112); --page-bg-size: 100% 100%;
+  --scene-bg: radial-gradient(circle at 76% 18%, rgba(241, 219, 218, .5) 0 34px, transparent 36px), linear-gradient(#1b1a26, #2b2530 60%, #221c1e);
+  --icons: url("assets/icons/sakuraink.svg"); --plates: url("assets/titles/sakuraink.svg"); --tag-dark: #141112; --tag-light: #fbeeee; --tag-gold: #d9bd8a;
+  --m-paper: #241e20; --m-ink: #f1e7e7; --m-mark: #e8848f; --plank: #4a3a3e; --plank-dark: #231b1d;
+  --p1: url("assets/skins/sakuraink/ui/p1.webp"); --p2: url("assets/skins/sakuraink/ui/p2.webp"); --p3: url("assets/skins/sakuraink/ui/p3.webp"); --p4: url("assets/skins/sakuraink/ui/p4.webp"); --p5: url("assets/skins/sakuraink/ui/p5.webp"); --p6: url("assets/skins/sakuraink/ui/p6.webp");
+  --deco: url("assets/skins/sakuraink/ui/night.webp") center / cover;
+}
+/* ---- 本套装饰 ---- */
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tab.active { color: var(--seal); }
+/* 当前标签下的小花 */
+html[data-theme="taisho"] .tab.active::after { left: 50%; top: calc(100% - 13px); width: 30px; height: 27px; margin-left: -15px; background-image: url("assets/skins/taisho/ui/camellia.webp"); }
+html[data-theme="sakuraink"] .tab.active::after { left: 50%; top: calc(100% - 12px); width: 22px; height: 22px; margin-left: -11px; background-image: url("assets/skins/sakuraink/ui/blossom.webp"); }
+html[data-theme="taisho"] .topbar { background: #f6f0df; border-bottom: 4px solid #2d261b; }
+html[data-theme="sakuraink"] .topbar { background: rgba(24, 19, 21, .96); border-bottom-color: #6a545b; }
+html[data-theme="taisho"] .read-head { background: url("assets/skins/taisho/ui/check.webp") 0 100% / 128px 14px repeat-x, linear-gradient(#f4eedc, #ece3c8); }
+html[data-theme="sakuraink"] .read-head { background: linear-gradient(rgba(21, 17, 18, .7), rgba(21, 17, 18, .7)), url("assets/skins/sakuraink/ui/banner.webp") center / cover; }
+html[data-theme="taisho"] .progress { background: #f6f0df; border-top: 3px solid #2d261b; }
+html[data-theme="sakuraink"] .progress { background: #1a1517; border-top-color: #54444a; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .progress .bar { margin: 0 26px 0 30px; height: 4px; }
+html[data-theme="taisho"] .progress .bar { background: #d5c9a2; } html[data-theme="taisho"] .progress .bar i { background: linear-gradient(90deg, #a4955f, #56602f); }
+html[data-theme="sakuraink"] .progress .bar { background: #3a2f33; } html[data-theme="sakuraink"] .progress .bar i { background: linear-gradient(90deg, #6d86a2, #e7b9be); }
+html[data-theme="taisho"] .progress .bar i::after { right: -16px; top: -10px; width: 30px; height: 27px; background-image: url("assets/skins/taisho/ui/camellia.webp"); }
+html[data-theme="sakuraink"] .progress .bar i::after { right: -11px; top: -9px; width: 22px; height: 22px; background-image: url("assets/skins/sakuraink/ui/blossom.webp"); }
+/* 名片：顶图、记数条 */
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .namecard { padding: 12px 28px 22px; outline: 0; box-shadow: var(--card-shadow); }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .cover { inset: 12px 12px auto; }
+html[data-theme="taisho"] .namecard { background: #f6f0df; border: 3px solid #2d261b; box-shadow: inset 0 0 0 4px #f6f0df, inset 0 0 0 5px #a4955f, var(--card-shadow); }
+html[data-theme="sakuraink"] .namecard { background: #1f191b; box-shadow: 0 0 0 1px #6a545b, var(--card-shadow); }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .cover > svg { display: none; }
+html[data-theme="taisho"] .portrait.large:not(.rich) .face { box-shadow: 0 0 0 5px #f6f0df, 0 0 0 7px #2d261b, 0 0 0 11px #a4955f; }
+html[data-theme="sakuraink"] .portrait.large:not(.rich) .face { box-shadow: 0 0 0 5px #1f191b, 0 0 0 6px #e7b9be; }
+html[data-theme="taisho"] .namecard::before { content: ""; position: absolute; z-index: 2; pointer-events: none; right: -78px; bottom: -56px; width: 138px; aspect-ratio: 260 / 240; background: url("assets/skins/taisho/ui/posy.webp") center / contain no-repeat; }
+html[data-theme="sakuraink"] .namecard::after { content: ""; position: absolute; z-index: 2; pointer-events: none; right: -40px; top: 150px; width: 200px; aspect-ratio: 360 / 320; background: url("assets/skins/sakuraink/ui/spray.webp") center / contain no-repeat; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tally { margin-top: 24px; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tally h3 { width: min(300px, 80%); margin: 0 auto 4px; padding: 6px 0 14px; background: url("assets/skins/taisho/ui/ribbon.webp") center / 100% 100% no-repeat; color: #2d261b; }
+html[data-theme="sakuraink"] .tally h3 { background: linear-gradient(90deg, transparent, #e7b9be 22%, #e7b9be 78%, transparent) 50% 100% / 100% 1px no-repeat; color: var(--accent); padding-bottom: 8px; }
+html[data-theme="taisho"] .tally dl > div { border: 1px solid #a4955f; background: #fbf7ea; box-shadow: inset 0 0 0 3px #fbf7ea, inset 0 0 0 4px #d8cb9f; }
+html[data-theme="sakuraink"] .tally dl > div { border: 0; border-top: 2px solid #6d86a2; background: rgba(255, 255, 255, .045); }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tally dd { color: var(--seal); }
+/* 面板、卡片、立绘框 */
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) :is(.box, .plant-card, .char-detail, .wall-book) { border-color: var(--line); background: var(--surface); }
+html[data-theme="taisho"] :is(.box, .plant-card, .char-detail) { border: 2px solid #2d261b; box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px #b3a476; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) dialog { background: var(--raised); }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .box h3 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+html[data-theme="taisho"] .card { padding: 8px 8px 0; border: 0; background: #f8f2df; box-shadow: 0 0 0 1px #2d261b, inset 0 0 0 4px #f8f2df, inset 0 0 0 5px #b3a476, var(--card-shadow); }
+html[data-theme="sakuraink"] .card { padding: 8px 8px 0; border: 1px solid #5a474d; background: #211b1d; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .card .art { height: 172px; }
+html[data-theme="taisho"] .char-portrait { border: 6px solid #2d261b; outline: 1px solid #c9b068; outline-offset: -10px; }
+html[data-theme="sakuraink"] .char-portrait { border: 1px solid #b3925e; outline: 5px solid #211b1d; }
+html[data-theme="taisho"] .garden-below { border-top: 4px solid #2d261b; background: rgba(239, 231, 207, .94); }
+html[data-theme="sakuraink"] .garden-below { border-top: 1px solid #6a545b; background: rgba(21, 17, 18, .82); }
+@media (max-width: 700px) {
+  html:is([data-theme="taisho"], [data-theme="sakuraink"]) .namecard { padding-inline: 14px; }
+  html[data-theme="taisho"] .cover[style*="taisho-window"] { background-image: url("assets/skins/taisho/ui/banner-s.webp") !important; } html[data-theme="taisho"] .namecard::before { right: -8px; width: 96px; } html[data-theme="sakuraink"] .namecard::after { right: -12px; width: 110px; }
+}
+html[data-theme="taisho"] { --scene-filter: sepia(.42) saturate(.85) brightness(.94); }
+html[data-theme="sakuraink"] { --scene-filter: saturate(.5) brightness(.66) contrast(1.08); }
+/* 阅读页两侧留白里的小景 */
+@media (min-width: 1100px) {
+  html[data-theme="taisho"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::before { left: -26px; bottom: 56px; width: min(clamp(130px, 12vw, 210px), var(--gutter)); aspect-ratio: 260 / 240; background-image: url("assets/skins/taisho/ui/posy.webp"); }
+  html[data-theme="taisho"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::after { right: -14px; top: 122px; width: min(clamp(110px, 10vw, 180px), var(--gutter)); aspect-ratio: 220 / 200; background-image: url("assets/skins/taisho/ui/camellia.webp"); }
+  html[data-theme="sakuraink"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::before { left: -22px; bottom: 44px; width: min(clamp(150px, 14vw, 240px), var(--gutter)); aspect-ratio: 360 / 320; background-image: url("assets/skins/sakuraink/ui/spray.webp"); transform: scale(-1, -1); }
+  html[data-theme="sakuraink"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::after { right: -22px; top: 108px; width: min(clamp(150px, 14vw, 240px), var(--gutter)); aspect-ratio: 360 / 320; background-image: url("assets/skins/sakuraink/ui/spray.webp"); }
+}
+.skin-preview[data-theme="taisho"] { background: url("assets/skins/taisho/ui/mini.webp") center / cover; }
+.skin-preview[data-theme="sakuraink"] { background: url("assets/skins/sakuraink/ui/mini.webp") center / cover; }
+html[data-theme="sakuraink"] { --m-chart: url("assets/map/night.svg"); }
+html[data-theme="taisho"] { --m-chart: url("assets/map/paper.svg"); }
+
+/* ---- 大正风、墨樱：收藏底图的摆法 ---- */
+html[data-theme="taisho"] .namecard { background: url("assets/skins/taisho/ui/paper.webp") center / cover; }
+html[data-theme="taisho"] .portrait.large:not(.rich) .face { box-shadow: 0 0 0 4px #f6f0df; }
+html[data-theme="taisho"] .portrait.large.bare::before { content: ""; position: absolute; z-index: -1; inset: -23%; pointer-events: none; background: url("assets/skins/taisho/ui/doily.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 2px 4px rgba(45, 38, 27, .5)); }
+html[data-theme="taisho"] .namecard::before { aspect-ratio: 460 / 450; right: -84px; bottom: -60px; width: 170px; filter: drop-shadow(0 4px 8px rgba(45, 38, 27, .4)); }
+@media (max-width: 700px) { html[data-theme="taisho"] .namecard::before { right: -8px; bottom: -40px; width: 92px; } }
+@media (min-width: 1100px) { html[data-theme="taisho"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::before { left: 8px; aspect-ratio: 460 / 450; } html[data-theme="taisho"] body.spread:not(.zen, .has-bg) #tab-read:is(.active, #x)::after { right: 26px; width: 84px; aspect-ratio: 1; } }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tab.active::after { background-size: contain; background-repeat: no-repeat; background-position: center; }
+html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tab.active::after { width: 18px; height: 18px; margin-left: -9px; top: calc(100% - 7px); }
+@media (max-width: 700px) { html:is([data-theme="taisho"], [data-theme="sakuraink"]) .tab.active::after { width: 11px; height: 11px; margin-left: -5px; top: calc(100% - 11px); } }
