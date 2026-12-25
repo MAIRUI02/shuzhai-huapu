@@ -239,8 +239,8 @@ body:not(.has-bg) .reader { box-shadow: var(--card-shadow); }
  * ========================================================= */
 
 /* 宣纸：版框内细线 + 朱砂小钤 */
-html[data-theme="paper"] :is(.box, .char-detail, .plant-card, dialog), .skin-preview[data-theme="paper"] .m-card { outline: 1px solid var(--line); outline-offset: -5px; }
-html[data-theme="paper"] :is(.box, .char-detail, .plant-card, .card)::after, .skin-preview[data-theme="paper"] .m-card::after {
+html[data-theme="paper"] :is(.box, .char-detail, .wall-book, .plant-card, dialog), .skin-preview[data-theme="paper"] .m-card { outline: 1px solid var(--line); outline-offset: -5px; }
+html[data-theme="paper"] :is(.box, .char-detail, .wall-book, .plant-card, .card)::after, .skin-preview[data-theme="paper"] .m-card::after {
   content: ""; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; pointer-events: none;
   border: 1.5px solid var(--seal); transform: rotate(45deg);
 }
@@ -518,7 +518,7 @@ html:is([data-theme="jinluan"], [data-theme="lace-cream"]) body.zen { background
 /* <<< 金銮客 · 蕾丝与奶油 <<< */
 
 /* 书灯：卡片顶端垂下一团灯晕 */
-html[data-theme="night"] :is(.box, .char-detail, .plant-card, .namecard, .card, dialog)::after, .skin-preview[data-theme="night"] .m-card::after {
+html[data-theme="night"] :is(.box, .char-detail, .wall-book, .plant-card, .namecard, .card, dialog)::after, .skin-preview[data-theme="night"] .m-card::after {
   content: ""; position: absolute; inset: 0 12% auto; height: 46px; pointer-events: none;
   background: radial-gradient(ellipse 50% 100% at 50% 0, rgba(240, 186, 100, .2), transparent);
   border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
@@ -527,7 +527,7 @@ html[data-theme="night"] :is(.box, .char-detail, .plant-card, .namecard, .card, 
 }
 
 /* 雾都：取景器四角折线 */
-html[data-theme="fogcity"] :is(.box, .char-detail, .plant-card, .namecard, .card, .slip, dialog)::after, .skin-preview[data-theme="fogcity"] .m-card::after {
+html[data-theme="fogcity"] :is(.box, .char-detail, .wall-book, .plant-card, .namecard, .card, .slip, dialog)::after, .skin-preview[data-theme="fogcity"] .m-card::after {
   content: ""; position: absolute; inset: 5px; pointer-events: none; z-index: 1;
   --c: linear-gradient(var(--accent), var(--accent));
   background:
@@ -539,7 +539,7 @@ html[data-theme="fogcity"] :is(.box, .char-detail, .plant-card, .namecard, .card
 }
 
 /* 余辉：冷白星芒 */
-html[data-theme="afterglow"] :is(.box, .char-detail, .plant-card, .namecard, .card, .slip, dialog)::after, .skin-preview[data-theme="afterglow"] .m-card::after {
+html[data-theme="afterglow"] :is(.box, .char-detail, .wall-book, .plant-card, .namecard, .card, .slip, dialog)::after, .skin-preview[data-theme="afterglow"] .m-card::after {
   content: "✧"; position: absolute; top: 4px; right: 9px; pointer-events: none;
   font: 17px/1 serif; letter-spacing: 0; color: #eef4ff; text-shadow: 0 0 6px var(--accent), 0 0 14px var(--accent);
 }
@@ -640,7 +640,7 @@ html body.zen :is(.slip, dialog)::before, html body.zen :is(.slip, dialog)::afte
 /* 宣纸：立绘像贴在册页里的小像 */
 html[data-theme="paper"] .char-detail { background-image: linear-gradient(90deg, transparent 239px, var(--line) 239px 240px, transparent 240px), linear-gradient(var(--surface), var(--surface)); }
 /* 竹窗：档案是一扇屏风，立绘嵌在月洞里 */
-html[data-theme="moss"] :is(.char-detail, .world-item-detail, .ws-sec) { border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); outline: 5px solid #1b2927; box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent), 0 16px 40px rgba(4, 14, 12, .5); background: linear-gradient(transparent 70%, color-mix(in srgb, var(--surface) 88%, transparent)), url("assets/skins/moss/curl.webp") right -30px bottom -40px / 300px auto no-repeat, linear-gradient(165deg, var(--raised), var(--surface) 50%); }
+html[data-theme="moss"] :is(.char-detail, .wall-book, .world-item-detail, .ws-sec) { border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); outline: 5px solid #1b2927; box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent), 0 16px 40px rgba(4, 14, 12, .5); background: linear-gradient(transparent 70%, color-mix(in srgb, var(--surface) 88%, transparent)), url("assets/skins/moss/curl.webp") right -30px bottom -40px / 300px auto no-repeat, linear-gradient(165deg, var(--raised), var(--surface) 50%); }
 html[data-theme="moss"] .char-portrait { border: 4px solid #18302c; border-radius: 104px 104px 6px 6px; outline-color: var(--gold); outline-offset: 1px; background: linear-gradient(transparent 55%, #2b4a45), url("assets/skins/moss/moonmist.webp") 30% 0 / auto 130% no-repeat, #35544d; color: #f0ecd2; }
 html[data-theme="moss"] :is(.char-item, .world-item-row, .world-card, .queue-row) { border-color: color-mix(in srgb, var(--gold) 40%, var(--line)); background: linear-gradient(90deg, #1b2927, var(--surface)); }
 html[data-theme="moss"] #char-sel-bar { border-color: var(--gold); outline: 3px solid #1b2927; }
@@ -650,7 +650,7 @@ html[data-theme="jinluan"] :is(.chars-bar, .queue-row) :is(.btn:not(.primary), s
 html[data-theme="jinluan"] :is(.char-item, .world-item-row, .world-card, .queue-row) { color: #f0e2bf; --muted: #cbb68a; background: linear-gradient(#2a1e14, #17100b); border-color: #8f6a26; box-shadow: inset 0 0 0 3px #17100b, inset 0 0 0 4px #6b5428; }
 html[data-theme="jinluan"] :is(.char-item, .world-item-row, .world-card, .queue-row):hover { background: linear-gradient(#39291a, #1f160f); }
 html[data-theme="jinluan"] :is(.char-item, .world-item-row, .world-card, .queue-row).active { border-color: #f0cf7c; background: linear-gradient(#7d2013, #571309); box-shadow: inset 0 0 0 3px #571309, inset 0 0 0 4px #d6a94e; }
-html[data-theme="jinluan"] :is(.char-detail, .world-item-detail, .ws-sec) { border-color: #b58a3a; outline: 1px solid #c99a3f; outline-offset: -8px; box-shadow: 0 0 0 5px #1a130e, 0 0 0 6px #6b5428, 0 16px 44px rgba(0, 0, 0, .55); background: url("assets/skins/jinluan/clouds.webp") right bottom / 420px auto no-repeat, url("assets/skins/jinluan/fleck.webp") 0 0 / 300px auto, var(--surface); }
+html[data-theme="jinluan"] :is(.char-detail, .wall-book, .world-item-detail, .ws-sec) { border-color: #b58a3a; outline: 1px solid #c99a3f; outline-offset: -8px; box-shadow: 0 0 0 5px #1a130e, 0 0 0 6px #6b5428, 0 16px 44px rgba(0, 0, 0, .55); background: url("assets/skins/jinluan/clouds.webp") right bottom / 420px auto no-repeat, url("assets/skins/jinluan/fleck.webp") 0 0 / 300px auto, var(--surface); }
 html[data-theme="jinluan"] .char-portrait { border: 6px solid #1a130e; outline: 2px solid #c99a3f; outline-offset: 0; box-shadow: inset 0 0 0 1px #c99a3f; background: url("assets/skins/jinluan/sun.webp") center / auto 118% no-repeat, #efe0bd; color: #7d2013; }
 html[data-theme="jinluan"] :is(.char-item-thumb, .item-thumb, .scene-thumb) { color: #7d2013; background: #efe0bd; border-color: #c99a3f; }
 html[data-theme="jinluan"] #char-sel-bar { --ink: #fdf0cf; --muted: #f0d7a0; --seal: #ffdf94; --line: #d6a94e; border-color: #d6a94e; outline: 1px solid rgba(240, 207, 124, .6); outline-offset: -5px; background: linear-gradient(#7d2013, #611a0f); }
@@ -658,7 +658,7 @@ html[data-theme="jinluan"] #char-sel-bar .btn:not(.primary) { color: #fdf0cf; ba
 /* 蕾丝：缝线信纸，立绘放进花边相框 */
 html[data-theme="lace-cream"] #tab-chars { padding-top: 62px; }
 html[data-theme="lace-cream"] .chars-bar { border-radius: 24px; }
-html[data-theme="lace-cream"] :is(.char-detail, .world-item-detail, .ws-sec) { outline: 1px dashed #dba9b6; outline-offset: -8px; box-shadow: 0 0 0 5px #fffaf8, 0 0 0 6px #e3c2cb, 0 18px 44px rgba(122, 84, 94, .3); }
+html[data-theme="lace-cream"] :is(.char-detail, .wall-book, .world-item-detail, .ws-sec) { outline: 1px dashed #dba9b6; outline-offset: -8px; box-shadow: 0 0 0 5px #fffaf8, 0 0 0 6px #e3c2cb, 0 18px 44px rgba(122, 84, 94, .3); }
 html[data-theme="lace-cream"] .char-portrait { width: calc(100% - 8px); margin: 4px; border: 5px solid #fffaf8; outline: 0; border-radius: 96px / 120px; box-shadow: 0 0 0 1px #d9a7b4, 0 0 0 5px #fffaf8, 0 0 0 6px #ecd3da, 0 10px 22px rgba(122, 84, 94, .26); background: url("assets/skins/lace-cream/ui/damask.webp") center / 150px auto, #f6e3e8; color: #b0566c; }
 html[data-theme="lace-cream"] :is(.char-item, .world-item-row, .world-card, .queue-row) { outline: 1px dashed #ecd3da; outline-offset: -5px; }
 html[data-theme="lace-cream"] :is(.char-item-thumb, .item-thumb, .scene-thumb) { border-radius: 25px / 32px; }
@@ -743,11 +743,11 @@ html[data-theme="y2kpink"] ::-webkit-scrollbar-thumb, html[data-theme="y2kpink"]
 html[data-theme="y2kpink"] ::-webkit-scrollbar-corner { background: #ffe6f0; }
 
 /* ---------- 窗口 ---------- */
-html[data-theme="y2kpink"] :is(.box, .plant-card, .namecard, .card, .slip, .settings, .char-detail, .drawer), html[data-theme="y2kpink"] #char-sel-bar {
+html[data-theme="y2kpink"] :is(.box, .plant-card, .namecard, .card, .slip, .settings, .char-detail, .wall-book, .drawer), html[data-theme="y2kpink"] #char-sel-bar {
   border: 2px solid #8e2a55; border-radius: 0; outline: 0; background: #fffafc;
   box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #ff9dbf, inset 0 0 0 4px #ffe6f0, inset 0 0 0 5px #d6487a, 5px 5px 0 rgba(142, 42, 85, .3);
 }
-html[data-theme="y2kpink"] :is(.box, .plant-card, .namecard, .card, .slip, .char-detail)::before, .skin-preview[data-theme="y2kpink"] .m-card::before {
+html[data-theme="y2kpink"] :is(.box, .plant-card, .namecard, .card, .slip, .char-detail, .wall-book)::before, .skin-preview[data-theme="y2kpink"] .m-card::before {
   content: var(--win, "窗口"); display: block; flex: none; height: 28px; box-sizing: border-box; padding: 0 88px 0 10px; overflow: hidden; pointer-events: none;
   font: 16px/26px "Fusion Pixel", "Microsoft YaHei", sans-serif; letter-spacing: 0; text-align: left; white-space: nowrap; color: #5a1238; text-shadow: 1px 1px 0 rgba(255, 255, 255, .55);
   border-bottom: 2px solid #d6487a; image-rendering: pixelated;
@@ -992,7 +992,7 @@ html[data-theme="goldfish"] .tally dl > div:nth-child(odd) { transform: rotate(-
 html[data-theme="goldfish"] .tally dl > div::before { content: ""; position: absolute; pointer-events: none; left: 50%; top: -19px; width: 7px; height: 30px; margin-left: -3px; background: linear-gradient(var(--seal), var(--seal)) 50% 0 / 1px 25px no-repeat, radial-gradient(circle at 50% 26px, var(--seal) 0 2px, transparent 2.6px); }
 html[data-theme="goldfish"] .tally dd { color: var(--seal); }
 /* 板块与弹窗：贴着相角的相册页 */
-html[data-theme="goldfish"] :is(.box, .plant-card, .char-detail) { border-color: #c2d6e2; background: var(--corners), var(--surface); }
+html[data-theme="goldfish"] :is(.box, .plant-card, .char-detail, .wall-book) { border-color: #c2d6e2; background: var(--corners), var(--surface); }
 html[data-theme="goldfish"] dialog { background: var(--corners), var(--raised); }
 html[data-theme="goldfish"] .box h3 { padding-bottom: 8px; border-bottom: 1px solid #c2d6e2; }
 /* 名场面：冲印出来的相片，角上有底片号 */
@@ -1058,7 +1058,7 @@ html[data-theme="laceblue"] .tally dl > div:nth-child(4) { --pic: var(--p4); --a
 html[data-theme="laceblue"] .tally dd { color: #fff; } html[data-theme="laceblue"] .tally dt { color: #f0f3fd; }
 /* 板块：蓝缎蕾丝信头 */
 html[data-theme="laceblue"] .plant-card { background: var(--paper), #fafaf8; }
-html[data-theme="laceblue"] :is(.box, .char-detail) { --edge: var(--lace); padding-top: 58px; background: var(--edge) 0 0 / auto 41px repeat-x, linear-gradient(var(--mist), var(--mist)) 0 0 / 100% 42px no-repeat, var(--paper), #fafaf8; }
+html[data-theme="laceblue"] :is(.box, .char-detail, .wall-book) { --edge: var(--lace); padding-top: 58px; background: var(--edge) 0 0 / auto 41px repeat-x, linear-gradient(var(--mist), var(--mist)) 0 0 / 100% 42px no-repeat, var(--paper), #fafaf8; }
 html[data-theme="laceblue"] .profile-row .box:nth-child(odd) { --edge: var(--lace-net); }
 html[data-theme="laceblue"] dialog { background: var(--paper), #fcfcfb; outline: 1px solid rgba(22, 37, 154, .28); outline-offset: -8px; }
 /* 名场面：蓝晒相片，信纸上绕一道红线 */
@@ -1125,7 +1125,7 @@ html[data-theme="fadedverse"] .tally dl > div { padding: 8px 6px; border: 0; bor
 html[data-theme="fadedverse"] .tally dl > div + div { margin-left: 18px; }
 html[data-theme="fadedverse"] .tally dd { font-family: var(--mono); font-weight: 700; color: var(--type); }
 html[data-theme="fadedverse"] .tally dd::after { content: "*"; font-size: .7em; vertical-align: .3em; color: var(--hair); }
-html[data-theme="fadedverse"] :is(.box, .plant-card, .char-detail) { border-color: #b9b8b1; background: var(--paper), #f8f7f4; }
+html[data-theme="fadedverse"] :is(.box, .plant-card, .char-detail, .wall-book) { border-color: #b9b8b1; background: var(--paper), #f8f7f4; }
 html[data-theme="fadedverse"] dialog { border-color: #b9b8b1; background: linear-gradient(var(--hair), var(--hair)) 0 0 / 100% 2px no-repeat, var(--paper), #fbfaf7; }
 /* 名场面：海报上的一格格图版 */
 html[data-theme="fadedverse"] .cards { counter-reset: plate; }

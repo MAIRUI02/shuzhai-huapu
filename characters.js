@@ -177,6 +177,7 @@ function cleanOutfit(o) {
     promptOptimizedBy: o.promptOptimizedBy === 'ai' ? 'ai' : 'local',
     imagePath: String(o.imagePath ?? ''),
     portraitAssetId: String(o.portraitAssetId ?? ''),
+    longCard: String(o.longCard ?? ''),             // 角色长卡，见 longcard.js
     status: ['draft', 'prompt_ready', 'done'].includes(o.status) ? o.status : 'draft',
     updatedAt: String(o.updatedAt || charNow()),
   };
@@ -229,6 +230,9 @@ function cleanCharacter(c) {
     activeOutfitId,
     wardrobe,
     notes: String(c.notes ?? ''),
+    say: String(c.say ?? '').slice(0, 60),           // 寄语，显示在角色墙上
+    sayAt: String(c.sayAt ?? ''),
+    pinned: c.pinned === true,                       // 排在这一册的首位
     bond: Math.max(0, Math.floor(Number(c.bond)) || 0),   // 熟悉度：读过的、有 TA 出场的段落数，只涨不跌
     createdAt: String(c.createdAt || charNow()),
     updatedAt: String(c.updatedAt || charNow()),
@@ -366,7 +370,7 @@ async function resolvePortraitUrl(outfit) {
       }
     } catch {}
   }
-  return outfit.imagePath || '';
+  return outfit.imagePath || (typeof builtinPortrait === 'function' ? builtinPortrait(outfit) : '');
 }
 
 /* ---------- 划词浮动工具条（底部停靠，不与 iOS 系统菜单打架） ---------- */
@@ -774,6 +778,7 @@ function getCharsRoot() {
 }
 
 function renderCharacters() {
+  if (typeof renderWall === 'function' && renderWall()) return;   // 角色墙，见 charwall.js
   const root = getCharsRoot();
   const book = charCurBook();
   const books = [...new Map(state.characters.filter(c => c.bookId).map(c => [c.bookId, c.bookTitle || c.bookId])).entries()];
@@ -845,7 +850,7 @@ function renderCharDetail(ch, book) {
   return `
     <div class="char-detail">
       <div class="char-head">
-        <div class="char-portrait" id="char-active-portrait">${charEsc(shortName(ch).slice(0, 1))}</div>
+        <div class="char-portrait" id="char-active-portrait" role="button" tabindex="0" aria-label="展开看大图" title="点开看大图">${charEsc(shortName(ch).slice(0, 1))}</div>
         <div class="char-head-fields">
           <div class="char-row">
             <label>角色名 <input type="text" id="cf-name" value="${charEsc(ch.name)}" maxlength="32"></label>
@@ -863,6 +868,9 @@ function renderCharDetail(ch, book) {
           </p>
           <div class="char-row actions">
             <label class="btn small">上传当前立绘<input type="file" id="cf-portrait-input" accept="image/*" hidden></label>
+            ${typeof longCardOf !== 'function' ? '' : longCardOf(ch, activeO)
+              ? '<button type="button" class="btn small" data-lc="open">展开长卡</button>'
+              : '<label class="btn small">上传长卡<input type="file" accept="image/*" data-lc="file" hidden></label>'}
             <button type="button" class="btn small" id="btn-char-scan"${book && Array.isArray(paragraphs) && paragraphs.length ? '' : ' disabled'}>从本书提取描写</button>
             <button type="button" class="btn small ghost danger" id="btn-char-del">删除角色</button>
           </div>

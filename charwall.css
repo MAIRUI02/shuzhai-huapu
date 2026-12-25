@@ -1,0 +1,216 @@
+/* 角色墙（charwall.js）：一部作品一册，立绘页和名场面页用活页环扣在一起。
+   上半是通用版式，下半是每套皮肤自己的纸面、边缘和环。 */
+#char-wall[hidden], #wall-back[hidden], #chars-root[hidden] { display: none; }
+#wall-back { margin-bottom: 12px; }
+.wall { --wsheet: linear-gradient(var(--surface), var(--surface)), var(--bg); --r1: #a59a86; --r2: #fffaf0; --rl: #7a7263; }
+.wall-tabs { display: flex; gap: 5px; padding: 0 22px; overflow-x: auto; scrollbar-width: none; }
+.wall-tab {
+  flex: none; max-width: 300px; padding: 9px 20px 8px; font: inherit; font-size: 15px; color: var(--muted); cursor: pointer;
+  background: color-mix(in srgb, var(--line) 24%, var(--raised, var(--surface))); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 7px;
+}
+.wall-tab small { margin-left: 6px; font-size: 12px; }
+.wall-tab[aria-selected="true"] { margin-top: 0; padding-bottom: 15px; color: var(--ink); background: var(--wsheet); box-shadow: inset 0 3px 0 var(--seal); }
+.wall-book { position: relative; padding: 26px 28px 32px; background: var(--wsheet); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.wall-head { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 22px; margin-bottom: 22px; }
+.wall-head h2 { margin: 0; font: 400 40px/1.15 "Zhi Mang Xing", "KaiTi", serif; letter-spacing: 2px; color: var(--ink); }
+.wall-head p { margin: 0 0 5px; font-size: 13px; color: var(--muted); }
+.wall-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.wall-tools .btn { min-height: 34px; padding-inline: 14px; }
+.wall-empty { padding: 60px 20px 70px; text-align: center; color: var(--muted); line-height: 1.9; }
+.wall-empty p { margin: 0 0 6px; font: 400 34px/1.3 "Zhi Mang Xing", "KaiTi", serif; color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* —— 一位角色 = 立绘页 + 活页环 + 名场面页 —— */
+.wall-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 26px; }
+.leaf { position: relative; display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0 24px; align-items: stretch; }
+.leaf.lead-leaf { grid-column: 1 / -1; grid-template-columns: 296px minmax(0, 1fr); gap: 0 34px; }
+.page-l, .page-r { position: relative; min-width: 0; background: var(--raised, var(--surface)); border: 1px solid var(--line); box-shadow: 0 3px 12px color-mix(in srgb, var(--ink) 10%, transparent); }
+.page-l { display: grid; grid-template-rows: auto 1fr; padding: 10px; border-radius: 10px 3px 3px 10px; outline: 1px solid color-mix(in srgb, var(--seal) 38%, var(--line)); outline-offset: -5px; }
+.page-r { display: flex; flex-direction: column; padding: 14px 14px 12px 18px; border-radius: 3px 10px 10px 3px; }
+.page-r::before { content: ""; position: absolute; inset: 5px; border: 1px dashed color-mix(in srgb, var(--seal) 42%, var(--line)); border-radius: inherit; pointer-events: none; }
+.rings { position: absolute; z-index: 2; top: 0; bottom: 0; left: 162px; width: 44px; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 0; pointer-events: none; }
+.lead-leaf > .rings { left: 285px; width: 56px; padding: 70px 0; }
+.rings .hole { fill: #453d31; opacity: .5; } .rings .r1 { fill: var(--r1); stroke: var(--rl); stroke-width: .8; } .rings .r2 { fill: var(--r2); opacity: .85; }
+.rings svg { display: block; width: 100%; height: auto; }
+
+.p-pic { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; padding: 0; overflow: hidden; border: 0; border-radius: 5px; cursor: zoom-in; font: 84px/1 "Zhi Mang Xing", "KaiTi", serif; color: color-mix(in srgb, var(--accent) 62%, transparent); background: radial-gradient(circle at 50% 38%, var(--tint-strong), var(--tint) 62%, var(--surface)); }
+.lead-leaf .p-pic { font-size: 130px; }
+/* 图没到之前先显示名字的第一个字 */
+.w-img { position: absolute; inset: 0; display: grid; place-items: center; } .p-pic i { font-style: normal; display: grid; place-items: center; height: 100%; }
+.p-top { position: relative; }
+.p-pin { position: absolute; right: 6px; top: 6px; padding: 2px 9px; font: inherit; font-size: 12px; color: var(--ink); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; opacity: 0; transition: opacity .16s; }
+.page-l:hover .p-pin, .p-pin:focus-visible { opacity: 1; } @media (hover: none) { .p-pin { opacity: .85; } }
+.wall img, #char-album img { image-rendering: auto; }
+.p-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+.p-info { display: grid; align-content: space-between; justify-items: center; gap: 7px; padding: 11px 2px 5px; text-align: center; }
+.p-name { font-size: 18px; letter-spacing: 2px; color: var(--ink); }
+.lead-leaf .p-name { font: 400 34px/1.1 "Zhi Mang Xing", "KaiTi", serif; letter-spacing: 5px; }
+.p-sub { font-size: 12px; color: var(--muted); }
+.p-bond { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: var(--seal); }
+.p-bond svg { width: 15px; height: 15px; fill: currentColor; }
+.p-acts { display: flex; gap: 6px; width: 100%; }
+.p-acts .btn { flex: 1; min-height: 34px; min-width: 0; padding: 3px 0; font-size: 14px; border-radius: 999px; white-space: nowrap; }
+.p-acts .say { color: var(--seal); border-color: var(--seal); background: none; }
+
+.s-pic { position: relative; flex: 1 1 auto; min-height: 170px; overflow: hidden; border-radius: 4px; background: var(--tint); }
+.lead-leaf .s-pic { min-height: 300px; }
+.s-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.s-text { flex: 1 1 auto; position: relative; display: grid; align-content: center; min-height: 190px; padding: 20px 18px 14px; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent, color-mix(in srgb, var(--seal) 9%, transparent)), var(--tint); }
+.s-text::before { content: "“"; position: absolute; left: 10px; top: 4px; font: 400 104px/1 Georgia, serif; color: color-mix(in srgb, var(--seal) 26%, transparent); pointer-events: none; }
+.s-text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; position: relative; margin: 14px 0 0; font-size: 17px; line-height: 2; color: var(--ink); text-indent: 2em; }
+.s-text.none p { text-indent: 0; text-align: center; font-size: 14px; color: var(--muted); }
+.s-bar { display: flex; align-items: center; gap: 12px; margin-top: 11px; }
+.s-title { font-family: inherit; font-weight: 700; text-align: left; border: 0; cursor: pointer; flex: 0 1 auto; min-width: 118px; padding: 4px 30px 4px 14px; font-size: 16px; letter-spacing: 1px; color: var(--surface); background: var(--seal); clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-title.blank { color: var(--muted); font-weight: 400; background: var(--tint-strong, var(--tint)); }
+.s-page { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.s-page button { width: 32px; height: 32px; padding: 0; font: 20px/1 serif; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.s-page button:hover { border-color: var(--seal); color: var(--seal); }
+.s-quote { margin: 9px 2px 2px; font-size: 15px; line-height: 1.85; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.lead-leaf .s-quote { font-size: 17px; -webkit-line-clamp: 6; }
+.s-from { display: flex; align-items: center; gap: 10px; margin: 4px 2px 0; font-size: 12px; color: var(--muted); }
+.s-from span { margin-right: auto; }
+.s-from button { padding: 4px 2px; font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 寄语飘带：自己写给角色的一句话 */
+.note-rib { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 10px; margin: 12px 0 0; min-height: 40px; padding: 7px 34px 7px 16px; font-size: 14px; color: var(--ink); background: linear-gradient(90deg, color-mix(in srgb, var(--seal) 24%, var(--surface)), color-mix(in srgb, var(--seal) 7%, var(--surface))); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); }
+.note-rib svg { flex: none; width: 16px; height: 16px; fill: var(--seal); }
+.note-rib span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-rib small { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
+.note-rib input { flex: 1; min-width: 0; padding: 5px 9px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
+.note-rib .btn { flex: none; min-height: 30px; padding: 2px 14px; font-size: 13px; }
+
+/* —— 卡集 —— */
+#char-album { width: min(900px, 94vw); max-height: 90vh; box-sizing: border-box; }
+dialog:where(#char-album) { padding: 22px 26px 26px; }
+.al-head { display: flex; align-items: baseline; gap: 14px; }
+.al-head h3 { margin: 0; font: 400 32px/1.2 "Zhi Mang Xing", "KaiTi", serif; letter-spacing: 3px; }
+.al-head button { margin-left: auto; }
+.al-tabs { display: flex; gap: 24px; margin: 12px 0 18px; border-bottom: 1px solid var(--line); }
+.al-tabs button { padding: 7px 1px 9px; font: inherit; font-size: 16px; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.al-tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--seal); }
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 22px 20px; }
+.al-card { align-content: start; min-width: 0; display: grid; gap: 7px; justify-items: center; text-align: center; font-size: 14px; }
+.al-pic { position: relative; width: 100%; aspect-ratio: 5 / 7; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--tint); cursor: zoom-in; transition: transform .22s, box-shadow .22s; }
+.al-pic:hover { transform: translateY(-4px); box-shadow: 0 12px 22px color-mix(in srgb, var(--ink) 24%, transparent); }
+.al-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.al-pic > svg { z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.al-card small { color: var(--muted); font-size: 12px; }
+.al-card .btn { min-height: 32px; padding: 2px 16px; font-size: 13px; border-radius: 999px; }
+.al-empty { box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 8px; width: 100%; aspect-ratio: 5 / 7; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1.5px dashed var(--line); border-radius: 6px; cursor: pointer; }
+.al-empty b { font: 34px/1 serif; color: var(--seal); font-weight: 400; }
+/* 长卡保持原来的长宽，不裁 */
+.al-grid.cards { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 22px 24px; }
+.al-grid.cards .al-pic { width: auto; height: 300px; aspect-ratio: auto; } .al-grid.cards .w-img { position: static; display: block; min-width: 120px; } .al-grid.cards .al-pic img { width: auto; height: 300px; }
+.al-grid.cards .al-empty { width: 176px; height: 300px; aspect-ratio: auto; }
+.al-link { padding: 4px 2px; font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; } .al-links { display: flex; gap: 14px; }
+.al-scene p, .al-rest p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.al-scene .al-empty { aspect-ratio: 16 / 9; } .al-note { grid-column: 1 / -1; margin: 6px 0; }
+.al-rest { grid-column: 1 / -1; display: grid; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--line); } .al-rest h4 { margin: 0 0 2px; font-size: 15px; }
+.al-rest > div { display: flex; align-items: center; gap: 14px; } .al-rest p { flex: 1; } .al-rest .btn { flex: none; }
+.al-scene { grid-column: span 2; } .al-scene .al-pic { aspect-ratio: 16 / 9; }
+
+.wall :is(button, input):focus-visible, #char-album button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1000px) { .wall-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .wall-tabs { padding: 0 12px; } .wall-tab { max-width: 210px; padding-inline: 14px; }
+  .wall-book { padding: 18px 12px 22px; } .wall-head { margin-bottom: 14px; } .wall-head h2 { font-size: 30px; }
+  .leaf, .leaf.lead-leaf { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
+  .page-l { grid-template-columns: 124px minmax(0, 1fr); grid-template-rows: none; gap: 6px; border-radius: 10px 10px 3px 3px; }
+  .leaf.lead-leaf .page-l { grid-template-columns: 146px minmax(0, 1fr); }
+  .page-r { border-radius: 3px 3px 10px 10px; padding: 16px 13px 12px; }
+  .p-info { align-content: center; gap: 9px; padding: 6px 8px; }
+  .rings, .lead-leaf > .rings { position: relative; left: 0; width: auto; height: 0; margin: -16px 0; padding: 0 9%; flex-direction: row; align-items: center; }
+  .rings svg { width: 40px; margin-top: 16px; transform: rotate(90deg); }
+  .s-pic, .lead-leaf .s-pic { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+  .note-rib { margin-top: -6px; } .wall .note-rib input { font-size: 16px; }
+  .p-acts .btn { min-height: 40px; } .s-page button { width: 40px; height: 40px; }
+  .s-text { min-height: 0; } .al-grid.cards { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; } .al-grid.cards > * { flex: none; scroll-snap-align: start; }
+  dialog:where(#char-album) { padding: 16px 14px 20px; } .p-pin { left: 6px; right: auto; }
+  .wall-tools { margin-left: 0; width: 100%; } .wall-tools .btn { flex: 1; min-height: 40px; } .al-link { min-height: 36px; } .al-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+}
+
+/* =========================================================
+ * 每套皮肤：环的材质 + 纸面边缘 + 立绘的框，各不相同
+ * ========================================================= */
+/* 这三套的外框有一圈厚边，标签往上让一点 */
+html:is([data-theme="moss"], [data-theme="jinluan"], [data-theme="lace-cream"]) .wall-tabs { padding-bottom: 6px; }
+/* 素笺：细线信纸，黄铜环 */
+html[data-theme="paper"] .wall { --r1: #b89a5e; --r2: #fff3d2; --rl: #7d6433; }
+
+/* 墨绿竹窗：立绘嵌在月洞门里，金环 */
+html[data-theme="moss"] .wall { --r1: #b08d4a; --r2: #f6e2ab; --rl: #5f4a20; }
+html[data-theme="moss"] .page-l .p-pic { border-radius: 999px 999px 4px 4px; box-shadow: 0 0 0 3px #18302c, 0 0 0 4px var(--gold); }
+html[data-theme="moss"] .page-l { padding: 14px; outline-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+html[data-theme="moss"] .wall-tab { background: #1b2927; } html[data-theme="moss"] .wall-tab[aria-selected="true"] { background: var(--raised); box-shadow: inset 0 3px 0 var(--gold); }
+
+/* 金銮客：漆木标签、洒金纸、朱漆题名 */
+html[data-theme="jinluan"] .wall { --r1: #c0913b; --r2: #ffeab0; --rl: #5f3f10; }
+html[data-theme="jinluan"] .wall-tab { color: #d8c08a; background: linear-gradient(#2a1e14, #17100b); border-color: #8f6a26; border-radius: 2px 2px 0 0; }
+html[data-theme="jinluan"] .wall-tab[aria-selected="true"] { color: #ffe9b4; background: linear-gradient(#7d2013, #571309); border-color: #d6a94e; box-shadow: inset 0 0 0 3px #571309, inset 0 0 0 4px #d6a94e; }
+html[data-theme="jinluan"] :is(.page-l, .page-r) { border-color: #b58a3a; border-radius: 2px; } html[data-theme="jinluan"] .page-r::before { border-style: solid; border-color: rgba(181, 138, 58, .5); }
+html[data-theme="jinluan"] .page-l .p-pic { border-radius: 0; box-shadow: 0 0 0 4px #1a130e, 0 0 0 5px #c99a3f; } html[data-theme="jinluan"] .page-l { padding: 15px; }
+
+/* 奶油蕾丝：椭圆相框、珍珠粉环、针脚边 */
+html[data-theme="lace-cream"] .wall { --r1: #e2b6c1; --r2: #fffafa; --rl: #b98391; }
+html[data-theme="lace-cream"] .wall-tab { border-radius: 22px 22px 0 0; } html[data-theme="lace-cream"] :is(.page-l, .page-r) { border-radius: 18px; outline: 0; box-shadow: 0 0 0 4px #fffaf8, 0 0 0 5px #e3c2cb, 0 6px 14px rgba(122, 84, 94, .16); }
+html[data-theme="lace-cream"] .page-l .p-pic { border-radius: 50% / 46%; box-shadow: 0 0 0 4px #fffaf8, 0 0 0 5px #d9a7b4; } html[data-theme="lace-cream"] .page-l { padding: 15px; }
+html[data-theme="lace-cream"] .s-pic { border-radius: 12px; }
+
+/* 千禧甜窗：每一册是一个窗口，塑料环 */
+html[data-theme="y2kpink"] .wall { --r1: #ff8fb8; --r2: #fff; --rl: #8e2a55; }
+html[data-theme="y2kpink"] .wall-book { --win: "角色墙.exe"; } html[data-theme="y2kpink"] .wall-book::before { margin: -21px -23px 18px; }
+html[data-theme="y2kpink"] .wall-tab { border: 2px solid #8e2a55; border-bottom: 0; border-radius: 0; background: #ffd3e2; } html[data-theme="y2kpink"] .wall-tab[aria-selected="true"] { background: #fffafc; box-shadow: inset 2px 2px 0 #fff, inset 0 5px 0 #d6487a; }
+html[data-theme="y2kpink"] :is(.page-l, .page-r) { border: 2px solid #8e2a55; border-radius: 0; outline: 0; background: #fffafc; box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #ff9dbf; } html[data-theme="y2kpink"] .page-r::before { display: none; }
+html[data-theme="y2kpink"] :is(.p-pic, .s-pic, .s-text, .al-pic) { border-radius: 0; box-shadow: 0 0 0 2px #8e2a55; } html[data-theme="y2kpink"] :is(.p-pic, .al-pic) { cursor: url("assets/skins/y2kpink/ui/hand.png") 8 1, pointer; }
+html[data-theme="y2kpink"] :is(.wall-head h2, .al-head h3, .wall-empty p), html[data-theme="y2kpink"] .lead-leaf .p-name { font-family: "Fusion Pixel", sans-serif; font-size: 26px; letter-spacing: 1px; } html[data-theme="y2kpink"] .page-l { padding: 12px; }
+
+/* 金鳞旧梦：拍立得相纸，微微歪着，玻璃环 */
+html[data-theme="goldfish"] .wall { --r1: #a9cadb; --r2: #fff; --rl: #6f9ab3; }
+html[data-theme="goldfish"] .page-l { background: #fdfeff; border-color: #dbe7ee; border-radius: 2px; outline: 0; box-shadow: 0 8px 20px rgba(52, 100, 140, .2); transform: rotate(-.8deg); } html[data-theme="goldfish"] .page-l .p-pic { border-radius: 0; }
+html[data-theme="goldfish"] .page-r { background: #fdfeff; border-radius: 2px; } html[data-theme="goldfish"] .page-r::before { border-color: #c2d6e2; border-style: solid; }
+
+/* 雾蓝信笺：信纸横格和蓝墨水，银环 */
+html[data-theme="laceblue"] .wall { --r1: #b3bfd4; --r2: #fff; --rl: #7584a6; }
+html[data-theme="laceblue"] .wall-book { padding-top: 62px; } html[data-theme="laceblue"] .page-l { outline-color: rgba(22, 37, 154, .3); }
+html[data-theme="laceblue"] .page-l .p-pic { border-radius: 50% / 42%; } html[data-theme="laceblue"] .page-l { padding: 16px; }
+html[data-theme="laceblue"] .s-text { background: repeating-linear-gradient(transparent 0 33px, rgba(22, 37, 154, .16) 33px 34px), #fbfcfe; }
+
+/* 褪色旧诗：报纸版面，只有上下细线，黑铁环 */
+html[data-theme="fadedverse"] .wall { --r1: #6f6e6a; --r2: #d8d7d2; --rl: #3b3b39; }
+html[data-theme="fadedverse"] :is(.page-l, .page-r) { border-width: 2px 0 1px; border-color: var(--hair); border-radius: 0; outline: 0; box-shadow: none; background: #fbfaf7; } html[data-theme="fadedverse"] .page-r::before { display: none; }
+html[data-theme="fadedverse"] :is(.p-pic, .s-pic, .s-text) { border-radius: 0; } html[data-theme="fadedverse"] .s-text { background: none; border: 1px solid var(--line); }
+html[data-theme="fadedverse"] .wall-tab { border-radius: 0; }
+
+/* 星塔魔典：尖拱窗和月色金环；这套皮肤已经很满，页面本身收着 */
+html[data-theme="grimoire"] .wall { --r1: #b9934a; --r2: #fbe7b2; --rl: #6b4f1d; }
+html[data-theme="grimoire"] .wall-book { border-color: rgba(217, 181, 102, .55); background: #171b47; box-shadow: 0 14px 30px rgba(3, 4, 20, .45); }
+html[data-theme="grimoire"] :is(.page-l, .page-r) { background: #1c2152; border-color: rgba(217, 181, 102, .4); } html[data-theme="grimoire"] .page-l { outline: 0; } html[data-theme="grimoire"] .page-r::before { border: 0; }
+html[data-theme="grimoire"] .page-l .p-pic { border-radius: 110px 110px 0 0; box-shadow: 0 0 0 1px var(--gold); } html[data-theme="grimoire"] .page-l { padding: 13px; }
+html[data-theme="grimoire"] .wall-tab { background: #12163c; } html[data-theme="grimoire"] .wall-tab[aria-selected="true"] { background: #171b47; box-shadow: inset 0 3px 0 var(--gold); }
+
+/* 夜读：灯下的暖光从页顶落下来 */
+html[data-theme="night"] .wall { --r1: #8c6f42; --r2: #f0cf94; --rl: #3a2c17; }
+html[data-theme="night"] :is(.page-l, .page-r) { background: radial-gradient(ellipse 85% 42% at 50% 0, rgba(240, 186, 100, .16), transparent), var(--raised); }
+
+/* 雾城：胶片齿孔，枪灰环 */
+html[data-theme="fogcity"] .wall { --r1: #57534e; --r2: #b9b2a6; --rl: #0a0a0b; }
+html[data-theme="fogcity"] .page-r { border-radius: 0; padding: 30px 16px 28px; } html[data-theme="fogcity"] .page-l { border-radius: 0; outline: 0; }
+html[data-theme="fogcity"] .page-r::before { inset: 0; border: 0; border-radius: 0; background: var(--hole) 9px 6px / 28px 8px repeat-x, var(--hole) 9px calc(100% - 6px) / 28px 8px repeat-x, linear-gradient(#050507, #050507) 0 0 / 100% 20px no-repeat, linear-gradient(#050507, #050507) 0 100% / 100% 20px no-repeat; --hole: linear-gradient(90deg, #8d877c 11px, transparent 11px); }
+html[data-theme="fogcity"] :is(.p-pic, .s-pic) img { filter: sepia(.24) contrast(1.04); }
+
+/* 余晖蓝调：冷光描边 */
+html[data-theme="afterglow"] .wall { --r1: #8fa6dd; --r2: #f2f6ff; --rl: #3f5492; }
+html[data-theme="afterglow"] :is(.page-l, .page-r) { outline: 0; border-color: rgba(200, 218, 255, .3); box-shadow: 0 0 22px rgba(130, 165, 255, .2); } html[data-theme="afterglow"] .page-r::before { border: 0; }
+
+/* 十四行诗：杂志内页，左侧一道玫瑰竖线 */
+html[data-theme="sonnet-rose"] .wall { --r1: #cf9a92; --r2: #fff1ec; --rl: #94605a; }
+html[data-theme="sonnet-rose"] :is(.page-l, .page-r) { border: 0; border-radius: 0; outline: 0; } html[data-theme="sonnet-rose"] .page-l { border-left: 5px solid var(--accent); } html[data-theme="sonnet-rose"] .page-r::before { border-width: 1px 0; border-style: solid; }
+html[data-theme="sonnet-rose"] :is(.p-pic, .s-pic, .s-text) { border-radius: 0; }
+
+@media (max-width: 720px) {
+  html[data-theme="goldfish"] .page-l { transform: none; }
+  html[data-theme="y2kpink"] .wall-book::before { margin: -13px -7px 14px; } html[data-theme="laceblue"] .wall-book { padding-top: 58px; }
+  html[data-theme="fogcity"] .page-r { padding: 30px 12px 28px; }
+  html[data-theme="moss"] .page-l .p-pic, html[data-theme="grimoire"] .page-l .p-pic { border-radius: 70px 70px 3px 3px; }
+}

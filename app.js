@@ -779,6 +779,7 @@ function editCardImage(card) {
 function deleteCard(card) {
   if (!confirm('从卡册中移除这张卡？（已获得的属性不会减少）')) return;
   state.cards = state.cards.filter(c => c !== card);
+  if (card.picId) DB.del('assets', card.picId).catch(() => {});
   const book = state.books.find(b => b.id === card.bookId);
   if (book) book.faved = book.faved.filter(i => i !== card.index);
   save();
@@ -828,7 +829,9 @@ function renderCards() {
       button('配图', () => editCardImage(card)),
       button('移除', () => deleteCard(card)),
     );
-    node.append(art(cg, card.imagePath), body, actions);
+    const pic = art(cg, card.imagePath);
+    if (typeof paintCardPic === 'function') paintCardPic(card, pic);   // 角色墙上配的图，卡册里也用
+    node.append(pic, body, actions);
     return node;
   }));
 }
