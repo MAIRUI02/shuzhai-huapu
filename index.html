@@ -11,12 +11,16 @@
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <title>书斋花圃 · 沉浸阅读器</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="features.css?v=2">
   <link rel="stylesheet" href="skins.css">
   <link rel="stylesheet" href="courtyard.css">
   <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    if ('serviceWorker' in navigator) {
+      if (location.protocol === 'https:') {
+        window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      } else if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+      }
     }
   </script>
 </head>
@@ -297,6 +301,11 @@
     <div class="cards" id="cards"></div>
   </main>
 
+  <!-- ===== 角色卡 ===== -->
+  <main id="tab-chars" class="panel">
+    <div id="chars-root"></div>
+  </main>
+
   <dialog id="garden-dialog">
     <h3 id="dialog-title"></h3>
     <p class="muted" id="dialog-hint"></p>
@@ -435,7 +444,7 @@
   <script src="reading.js"></script>
   <script src="pages.js"></script>
   <script src="ai.js"></script>
-  <script src="characters.js"></script>
+  <script src="characters.js?v=2"></script>
   <script src="studio.js"></script>
   <script src="readest.js"></script>
   <script src="app.js"></script>
