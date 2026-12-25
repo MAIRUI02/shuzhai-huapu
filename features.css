@@ -631,3 +631,14 @@ body.no-motion :is(.world-card, .world-item-row, .showcase-chip, .pin-dot) { tra
   .char-style-sel { max-width: 100%; flex: 1 1 100%; }
   .char-tool-panel :is(input[type="text"], select, textarea) { font-size: 16px; }
 }
+
+/* 从证据整理外貌 */
+.anchor-box { display: grid; gap: 8px; margin: 2px 0 10px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: calc(var(--radius) * .5); }
+.anchor-box[hidden] { display: none; }
+.anchor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; }
+.anchor-row { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13px; }
+.anchor-row > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.anchor-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.anchor-chip:has(:checked) { border-color: var(--accent); background: var(--tint); }
+.anchor-chip.unsure { color: var(--muted); border-style: dashed; }
+.anchor-chip small { opacity: .65; }

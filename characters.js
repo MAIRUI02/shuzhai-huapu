@@ -885,7 +885,11 @@ function renderCharDetail(ch, book) {
       })()}
 
       <section class="char-sec">
-        <h4>核心外貌锚点（换装时锁定不变）</h4>
+        <div class="char-sec-head">
+          <h4>核心外貌锚点（换装时锁定不变）</h4>
+          <button type="button" class="btn small" data-an="open">从证据整理外貌</button>
+        </div>
+        <div id="anchor-box" class="anchor-box" hidden></div>
         <textarea id="cf-core-summary" rows="2" placeholder="中文简述：黑发及肩、苍白、深色眼眸…">${charEsc(ch.appearanceCore.summary)}</textarea>
         <textarea id="cf-core-tags" rows="2" placeholder="NovelAI 固定英文 Tag：1boy, solo, pale skin, black hair...">${charEsc(ch.appearanceCore.lockedTags)}</textarea>
         <input type="text" id="cf-core-neg" value="${charEsc(ch.appearanceCore.negativeTags)}" placeholder="负面词（Negative Prompt）">
