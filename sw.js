@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'shuzhai-huapu-v5';
+const CACHE_NAME = 'shuzhai-huapu-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

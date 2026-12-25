@@ -1,0 +1,55 @@
+# 插画用到的动植物剪影
+
+画插画时只取外形，来自 PhyloPic，均为 CC0 或公有领域。下面是整个剪影库，两套皮肤共用。
+
+- doe1：Odocoileus virginianus，Caleb M. Gordon，CC0，https://www.phylopic.org/images/09e12cc6-4885-402c-95df-f331608e27c1
+- doe2：Odocoileus virginianus，作者未署名，CC0，https://www.phylopic.org/images/ccdfd1a8-f83b-43a2-8307-bf0338290150
+- doe4：Odocoileus virginianus，作者未署名，CC0，https://www.phylopic.org/images/5294755c-e43a-45b9-84c7-2a7069b6de1d
+- doe8：Cervus elaphus，作者未署名，CC0，https://www.phylopic.org/images/61e74aaf-60f0-40a9-b9d4-44bef0b5b9f9
+- roe：Capreolus capreolus，Steven Traver，CC0，https://www.phylopic.org/images/b36a215a-adb3-445d-b364-1e63dddd6950
+- rabbit1：Oryctolagus cuniculus，Ferran Sayol，CC0，https://www.phylopic.org/images/ad7d2a9d-ef0d-46f2-895d-7c67bb8e6355
+- rabbit2：Oryctolagus cuniculus，Anthony Caravaggi，CC0，https://www.phylopic.org/images/d71fcd12-90f6-40c4-b918-0dac0ba3e809
+- rabbit3：Oryctolagus cuniculus，Steven Traver，CC0，https://www.phylopic.org/images/1e15411c-5394-4a9d-a209-76c8ac0c331d
+- hare：Lepus europaeus，Anthony Caravaggi，CC0，https://www.phylopic.org/images/630a20e2-2d73-49ec-8cff-80f212b638c6
+- lamb：Ovis aries，作者未署名，CC0，https://www.phylopic.org/images/d9c0cddb-6f19-4570-94f4-60316d3f3051
+- sheep：Ovis aries，Katy Lawler，CC0，https://www.phylopic.org/images/14012740-e356-464b-b84d-fa6c4a0b34a9
+- cat：Felis lybica，Margot Michaud，CC0，https://www.phylopic.org/images/08db8ea0-95b9-4729-8bdb-ee03f86f8464
+- swan1：Cygnus olor，Andy Wilson，CC0，https://www.phylopic.org/images/5fa31c76-161d-4f37-91d4-57c389dee1ae
+- swan2：Cygnus olor，Andy Wilson，CC0，https://www.phylopic.org/images/95f4447f-2ef4-4061-ad9f-3de17e71afeb
+- swan3：Cygnus olor，An Ignorant Atheist，CC0，https://www.phylopic.org/images/05cd7d8c-6b2c-4b97-b7b8-053559019eeb
+- dove：Columba livia，Steven Traver，CC0，https://www.phylopic.org/images/93124ce1-73c9-4278-bfd4-a29886bc7ca7
+- swanfly：Hirundo rustica，Andy Wilson，CC0，https://www.phylopic.org/images/26c55043-54c5-4d88-9478-1f2073fe5e71
+- swallow：Hirundo rustica，Matt Wilkins，CC0，https://www.phylopic.org/images/cf38be70-f0a8-4a47-b387-e797ec16c7c1
+- gold1：Carassius auratus，Fidji Berio，CC0，https://www.phylopic.org/images/abcb9d2c-db21-4b63-b8e7-b770b11ad288
+- gold2：Carassius auratus，Andrew Hoadley，CC0，https://www.phylopic.org/images/de187ba5-0498-4d2e-a688-70245c354c5f
+- moth1：Actias luna，Andy Wilson，CC0，https://www.phylopic.org/images/14c70ebe-5058-4d8f-ae2c-6435982330ad
+- moth2：Actias luna，Jamie Whitehouse，CC0，https://www.phylopic.org/images/f63a697b-fe52-45a2-8716-b910639fe941
+- moth3：Actias luna，Chris A. Hamilton，CC0，https://www.phylopic.org/images/8229756b-82c3-4a9f-a1c6-e88f958e623e
+- fox：Vulpes vulpes，An Ignorant Atheist，CC0，https://www.phylopic.org/images/4a2143fc-4bfb-4188-b0fa-f2d2094349a4
+- duckfly：Anas platyrhynchos，Sharon Wegner-Larsen，CC0，https://www.phylopic.org/images/d20848dc-7587-4a4e-8abd-3cc69c7a0f23
+- tern：Sterna hirundo，Andy Wilson，CC0，https://www.phylopic.org/images/80d26dd5-8ad7-4917-af3a-d204f04c737a
+- sparrowfly：Passer domesticus，作者未署名，CC0，https://www.phylopic.org/images/a7c18cef-c5d8-4cf9-95b3-83c166ac8259
+- sparrow：Passer domesticus，Andy Wilson，CC0，https://www.phylopic.org/images/3a4cdd72-e553-40ad-838e-3b23037b2010
+- swift：Apus apus，Ferran Sayol，CC0，https://www.phylopic.org/images/3e6b9118-7aff-4b64-8c95-38b2ee49d922
+- tropic：Phaethon lepturus，Marie-Aimée ALLARD，CC0，https://www.phylopic.org/images/cefe26a7-1225-4756-9979-f9063d55911e
+- jelly1：Chrysaora，Levi Simons and Kurtis Wothe，CC0，https://www.phylopic.org/images/dc3464f9-04ba-4757-8de1-195e05772753
+- jelly2：Chrysaora hysoscella，作者未署名，CC0，https://www.phylopic.org/images/4e532190-2618-4bbb-b1e1-ae417b6e3751
+- jelly3：Pelagia noctiluca，Amy Beauvois，CC0，https://www.phylopic.org/images/9ecd443a-dc7f-48f2-8ecf-33d73f24f1b7
+- birch：Betula pendula，作者未署名，CC0，https://www.phylopic.org/images/cd14aeca-4e2c-45f6-ac0b-60d4810801fa
+- oak1：Quercus robur，Andy Wilson，CC0，https://www.phylopic.org/images/32072712-0b24-4847-a552-ef8057ec05ec
+- oak2：Quercus robur，作者未署名，CC0，https://www.phylopic.org/images/43afe2df-ab6c-47e6-a105-c0a82b8af1c5
+- oakleaf：Quercus robur，Ferran Sayol，CC0，https://www.phylopic.org/images/619a7cc7-7abc-4724-912f-ab7346f095ac
+- lily：Convallaria majalis，作者未署名，CC0，https://www.phylopic.org/images/9f63b821-fa59-4565-b1da-ea2e70b8455a
+- plantain：Plantago lanceolata × media，作者未署名，CC0，https://www.phylopic.org/images/6f011d09-fe20-4138-8a4e-cf7006fbbe09
+- amanita：Amanita muscaria，Mason McNair，CC0，https://www.phylopic.org/images/237a0fb1-7b73-43ec-b0a5-eff95e7237df
+- mushroom：Amanita muscaria，Wouter Koch，CC0，https://www.phylopic.org/images/c511abe7-208f-4d69-b18b-9f7aa521abed
+- snail：Helix pomatia，Martin R. Smith, from photo by Jürgen Schoner，CC0，https://www.phylopic.org/images/d8f236a7-e36b-4313-9162-8f2dead31a8a
+- squirrel：Sciurus vulgaris，Ferran Sayol，CC0，https://www.phylopic.org/images/23c700c9-e695-404a-8d0c-146e1fc4bada
+- puppy：Canis familiaris familiaris，作者未署名，CC0，https://www.phylopic.org/images/d3e8133c-e669-4881-9111-b44145f94212
+- kitten：Felis nigripes，Margot Michaud，CC0，https://www.phylopic.org/images/2ab13255-cd2b-49e5-b1ce-89942e7d01b8
+- cub：Ursus arctos isabellinus，Tracy A. Heath，CC0，https://www.phylopic.org/images/43e82541-0f4a-467c-864e-f7f44c38b5af
+- clover：Trifolium repens，Andy Wilson，CC0，https://www.phylopic.org/images/4a86bfd2-2a14-4439-b70e-123a5b90f2ff
+- willow：Salix arctica，Trent Sperry，CC0，https://www.phylopic.org/images/4fc4e7b8-392d-41a2-942a-358667758e0a
+- birchleaf：Betula pendula，Ferran Sayol，CC0，https://www.phylopic.org/images/5c6ae9a1-1405-4f81-b4c1-c169faef475e
+- fly1：Corvus corax，Andy Wilson，CC0，https://www.phylopic.org/images/b6585013-ed25-4c6a-8ed9-82c4786951fc
+- fly2：Corvus corax，Andy Wilson，CC0，https://www.phylopic.org/images/04b74e8b-4ab9-45a4-aef8-47acbf72809c

@@ -12,12 +12,12 @@ const SKINS = [
   { id: 'lace-cream', name: '蕾丝与奶油', tag: '梦核', cats: ['梦核', '复古'], bg: '#fffaf8', cover: 'rose-tea' },
   { id: 'night',      name: '深夜书灯', tag: '暗夜', cats: ['暗夜'],         bg: '#1f1d1a' },
   { id: 'fogcity',    name: '雾都旧梦', tag: '复古', cats: ['复古', '暗夜'], bg: '#1a1a1d' },
-  { id: 'grimoire',   name: '星塔魔典', tag: '复古', cats: ['复古'],         bg: '#1b1f45' },
-  { id: 'laceblue',   name: '雾蓝信笺', tag: '复古', cats: ['复古'],         bg: '#f8f6f0' },
-  { id: 'fadedverse', name: '褪色旧诗', tag: '复古', cats: ['复古'],         bg: '#f5f0df' },
+  { id: 'grimoire',   name: '星塔魔典', tag: '复古', cats: ['复古'],         bg: '#1b1f45', cover: 'moon-phases' },
+  { id: 'laceblue',   name: '雾蓝信笺', tag: '复古', cats: ['复古'],         bg: '#f8f6f0', cover: 'red-thread' },
+  { id: 'fadedverse', name: '褪色旧诗', tag: '复古', cats: ['复古'],         bg: '#f5f0df', cover: 'bare-boughs' },
   { id: 'afterglow',  name: '蓝夜余辉', tag: '暗夜', cats: ['暗夜'],         bg: '#121a3c' },
   { id: 'y2kpink',    name: '千禧甜窗', tag: 'Y2K',  cats: ['Y2K'],          bg: '#fff8fa', cover: 'y2k-desk' },
-  { id: 'goldfish',   name: '金鳞旧梦', tag: '梦核', cats: ['梦核'],         bg: '#f2faf5' },
+  { id: 'goldfish',   name: '金鳞旧梦', tag: '梦核', cats: ['梦核'],         bg: '#f2faf5', cover: 'goldfish-pond' },
   { id: 'sonnet-rose', name: '十四行诗 · 玫瑰', tag: '复古', cats: ['复古'], bg: '#fffcfb' },
 ];
 const SKIN_CATS = ['全部', '古风', '复古', '梦核', 'Y2K', '暗夜', '自用'];
