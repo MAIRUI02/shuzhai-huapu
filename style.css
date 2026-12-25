@@ -71,7 +71,8 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
   position: fixed; z-index: 25; right: 12px;
   top: calc(var(--top-h, 53px) + var(--head-h, 54px) + 4px);
   width: min(340px, calc(100% - 24px));
-  max-height: calc(100vh - var(--top-h, 53px) - var(--head-h, 54px) - 20px);
+  /* iPhone 从主屏幕打开时 100vh 比看得见的高一截，所以用 app.js 量出来的 --view-h */
+  max-height: calc(var(--view-h, 100vh) - var(--top-h, 53px) - var(--head-h, 54px) - 20px);
   overflow: hidden auto; overscroll-behavior: contain;
   padding: 0 16px 12px; font-size: 14px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
@@ -80,6 +81,10 @@ select { background: var(--surface); border: 1px solid var(--line); border-radiu
 .settings-head {
   position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
   padding: 10px 0; background: var(--surface); border-bottom: 1px solid var(--line); letter-spacing: 4px;
+}
+@media (pointer: coarse) {   /* 末尾留白：高度量不准时，最后一行也能滑到看得见的地方 */
+  .settings { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch; }
+  #settings .inline .btn { padding-block: 7px; }
 }
 .settings section { padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .settings section:last-child { border-bottom: 0; }
@@ -234,7 +239,8 @@ body.toc-open #toc-mask { opacity: 1; visibility: visible; }
 body.toc-open .drawer { transform: none; visibility: visible; }
 .drawer-head { display: flex; align-items: baseline; gap: 10px; padding: 16px; border-bottom: 1px solid var(--line); }
 .drawer-head > :is(h3, b, strong, .btn) { flex: none; white-space: nowrap; }
-#toc-list { list-style: none; margin: 0; padding: 8px; overflow: auto; flex: 1; }
+#toc-list { list-style: none; margin: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); overflow: auto; flex: 1; }
+@media (pointer: coarse) { #toc-list { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
 .toc-item {
   width: 100%; text-align: left; cursor: pointer; padding: 8px 12px;
   background: none; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0;

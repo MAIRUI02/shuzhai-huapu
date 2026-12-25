@@ -1064,7 +1064,15 @@ function bindSettings() {
   }, true);
 }
 
+/** 真正看得见的高度：几种量法取最小的（双指放大时不算） */
+function measureView() {
+  const v = window.visualViewport;
+  const h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, v ? v.height * v.scale : innerHeight);
+  document.documentElement.style.setProperty('--view-h', `${Math.round(h)}px`);
+}
+
 function toggleSettings(open = $('#settings').hidden) {
+  if (open) measureView();
   $('#settings').hidden = !open;
   $('#btn-settings').setAttribute('aria-expanded', open);
   if (!open && document.activeElement?.closest('#settings')) document.activeElement.blur();
@@ -1267,6 +1275,9 @@ function onKey(e) {
 }
 
 async function boot() {
+  measureView();
+  addEventListener('resize', measureView);
+  window.visualViewport?.addEventListener('resize', measureView);
   // 顶栏在窄屏会换行，工具条吸顶位置跟着它走
   new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${$('.topbar').offsetHeight}px`))
     .observe($('.topbar'));
