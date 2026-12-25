@@ -11,6 +11,7 @@ const COVERS = [
   { id: 'plum-snow', name: '寒梅雪鸟' }, { id: 'ink-bamboo', name: '水墨竹舟' },
   { id: 'golden-hall', name: '金銮月夜' }, { id: 'hibiscus', name: '芙蓉旧绢' },
   { id: 'rose-tea', name: '玫瑰茶会' }, { id: 'rose-court', name: '蔷薇庭院' },
+  { id: 'y2k-desk', name: '少女桌面' },
 ];
 const COVER_MAX = 2400;      // 上传图的最长边
 const COVER_SHARP = 1200;    // 低于这个宽度会提醒可能不清晰

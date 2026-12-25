@@ -20,6 +20,7 @@ const PAGES = [
 /** 皮肤自己的书页；没列出的用棉纸 */
 const SKIN_PAGES = {
   moss: 'bamboo', jinluan: 'gold', night: 'fiber',
+  y2kpink: { src: 'assets/skins/y2kpink/ui/gingham.png', tile: true, veil: 78 },
   'lace-cream': { src: 'assets/skins/lace-cream/ui/damask.webp', tile: true, veil: 80 },
 };
 const PAGE_TUNE = { veil: 70, bright: 100, pageY: 50, bgTile: false };   // 上传的图默认这样铺

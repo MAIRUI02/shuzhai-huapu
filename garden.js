@@ -240,13 +240,13 @@ function renderPlantCard() {
   box.replaceChildren(head, bar, note);
 }
 
-/** 晒阳没有对应素材，用渐变画一轮薄雾里的日头 */
-const GARDEN_SUN = `<svg viewBox="0 0 64 64"><defs>
-  <radialGradient id="gs-a"><stop offset=".3" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#f3b95a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="gs-b" cx=".38" cy=".34"><stop stop-color="#fff3c4"/><stop offset=".55" stop-color="#f4c25f"/><stop offset="1" stop-color="#d98a3a"/></radialGradient></defs>
-  <circle cx="32" cy="30" r="30" fill="url(#gs-a)"/><circle cx="32" cy="30" r="20" fill="url(#gs-b)"/>
-  <path d="M6 47q7-7 14-3 6-9 16-4 7-4 12 2 7-1 10 5-9 5-26 5T6 47Z" fill="#f4f1e4" opacity=".92"/>
-  <path d="M10 48q10 3 22 3t22-4" fill="none" stroke="#a9b9a8" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+/** 晒阳：祥云托日，平涂描边，和其他图标同一种画法 */
+const GARDEN_SUN = `<svg viewBox="0 0 64 64"><g fill="none" stroke="#6b3a22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="#f0b64e">${[...Array(12)].map((_, i) => `<path transform="rotate(${i * 30} 32 29)" d="${i % 2 ? 'M32 4.500 34.600 11H29.400Z' : 'M32 1.500 35.600 11H28.400Z'}"/>`).join('')}</g>
+  <circle cx="32" cy="29" r="15.500" fill="#e2703f"/><circle cx="32" cy="29" r="10.500" fill="#f6c866" stroke-width="1.600"/>
+  <path d="M27 30a5.300 5.300 0 1 1 5 4.300M32 34.300a2.600 2.600 0 1 1 1-4.800" stroke="#b85a2c" stroke-width="1.700"/>
+  <path d="M6 56a7 7 0 0 1 3.500-13 9.500 9.500 0 0 1 17-2.500 8 8 0 0 1 12.500 3.500 7.500 7.500 0 0 1 13 1.500 5.700 5.700 0 0 1 5.500 10.500Z" fill="#fbf3df"/>
+  <path d="M15 50.500a4 4 0 1 1 4.500 1M30 50.500a4.200 4.200 0 1 1 4.800 1M46 51.500a3 3 0 1 1 3.500.5" stroke="#8fb0a4" stroke-width="1.700"/></g></svg>`;
 
 function renderTools() {
   $('#tools').replaceChildren(...TOOLS.map(t => {

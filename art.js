@@ -89,7 +89,7 @@ const FRAMES = [
   { id: 'hairpin', name: '金钗牡丹', verse: '云想衣裳花想容', how: '经验树升到三阶', rich: true,
     imagePath: 'assets/frames/hairpin.svg', anim: 'assets/frames/hairpin-anim.svg',
     unlocked: s => xpOf(s) >= LEVELS[2].xp, svg: () => svgWrap(frameRings('#b3382b', '#e2ae4a'), '', '0 0 136 136') },
-  { id: 'phoenix2', name: '凤羽梧桐', verse: '凤凰鸣矣，于彼高冈', how: '读完 3 本书', rich: true,
+  { id: 'phoenix2', name: '凤栖梧桐', verse: '凤凰鸣矣，于彼高冈', how: '读完 3 本书', rich: true,
     imagePath: 'assets/frames/phoenix2.svg', anim: 'assets/frames/phoenix2-anim.svg',
     unlocked: s => Object.keys(s.finishedBooks).length >= 3, svg: () => svgWrap(frameRings('#e8b04a', '#c0432e'), '', '0 0 136 136') },
   {
@@ -137,9 +137,6 @@ const FRAMES = [
   { id: 'specimen', name: '蝶骨标本', verse: '美丽的事物都被钉住', how: '累计读 10 万字', rich: true,
     imagePath: 'assets/frames/specimen.webp', anim: 'assets/frames/specimen-anim.webp',
     unlocked: s => s.stats.erudition >= 1e5, svg: () => svgWrap(frameRings('#1a1a20', '#1a54b8'), '', '0 0 136 136') },
-  { id: 'phoenix', name: '凤栖梧桐', verse: '非梧桐不止', how: '读完 3 本书', rich: true,
-    imagePath: 'assets/frames/phoenix.webp', glow: 'assets/frames/phoenix-glow.webp',
-    unlocked: s => Object.keys(s.finishedBooks).length >= 3, svg: () => svgWrap(frameRings('#c0912f', '#a8322a'), '', '0 0 136 136') },
 ];
 
 /** 经验 = 专注 + 洞察 + 每百字 1 点 */

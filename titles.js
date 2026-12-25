@@ -33,7 +33,7 @@ const GENERAL_TITLES = [
   { id: 'g-stars',    group: 'keep', name: '摘星拾句',       tier: 1, goal: 20,   unit: '张', how: '累计收藏 20 张名场面', now: s => s.sceneCount },
   { id: 'g-notes',    group: 'keep', name: '朱批御笔',       tier: 1, goal: 10,   unit: '条', how: '写过 10 条批注',     now: s => s.cards.filter(c => c.noteRewarded).length },
   { id: 'g-cast',     group: 'keep', name: '识人无数',       tier: 1, goal: 5,    unit: '张', how: '收下 5 张角色卡',    now: s => s.characters.length },
-  { id: 'g-portrait', group: 'keep', name: '画中有人',       tier: 1, goal: 1,    unit: '张', how: '给角色换上第一张立绘', now: s => s.characters.reduce((n, c) => n + c.pics.length, 0) },
+  { id: 'g-portrait', group: 'keep', name: '画中有人',       tier: 1, goal: 1,    unit: '张', how: '给角色换上第一张立绘', now: s => s.characters.reduce((n, c) => n + c.wardrobe.filter(o => o.portraitAssetId || o.imagePath).length, 0) },
   { id: 'g-museum',   group: 'keep', name: '心动博物馆馆长', tier: 2, goal: 60,   unit: '张', how: '累计收藏 60 张名场面', now: s => s.sceneCount },
   { id: 'g-flowers',  group: 'keep', name: '百花俯首',       tier: 2, goal: 8,    unit: '盆', how: '八个花位全部盛开',   now: s => inBloom(s).filter(p => p.slot !== null).length },
   { id: 'g-species',  group: 'keep', name: '花神本神',       tier: 3, goal: Object.keys(SPECIES).length, unit: '种', how: '每种花都养到盛开', now: s => new Set(inBloom(s).map(p => p.species)).size },
@@ -302,12 +302,11 @@ function renderTitles() {
       pick.addEventListener('change', () => renameTitles(b, { genre: pick.value, titles: null }));
       const tools = [pick];
       if (b.titles) tools.unshift(button('用回题材称号', () => renameTitles(b, { titles: null }), 'btn small ghost'));
-      else tools.unshift(button('让 AI 按这本书起名', e => nameTitlesByAi(b, e.currentTarget), 'btn small ghost'));
       return group(`《${b.title}》`, all.filter(t => t.key === bookKey(b) && t.group === 'book').map(titleItem), ...tools);
     });
   } else if (titleTab === 'char') {
     sections = state.characters.map(c => group(`${c.name} · 《${c.bookTitle}》`, all.filter(t => t.key === c.id && t.group === 'char').map(titleItem)));
-    if (!sections.length) sections = [el('p', 'empty', '还没有角色卡。读书时划选一个名字，点「加角色卡」，相处久了就有 TA 的称号。')];
+    if (!sections.length) sections = [el('p', 'empty', '还没有角色卡。读书时划选一个名字，点「设为角色」，相处久了就有 TA 的称号。')];
   } else {
     sections = [group('', (titleTab === 'got' ? got : all.filter(t => t.group === titleTab)).map(titleItem))];
     if (titleTab === 'got' && !got.length) sections = [el('p', 'empty', '还没有得到称号。读完第一章，就有第一幅。')];

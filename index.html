@@ -8,10 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="书斋花圃">
   <link rel="manifest" href="manifest.json">
+  <script>if (location.protocol === 'file:') document.querySelector('link[rel=manifest]').remove();</script>
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <title>书斋花圃 · 沉浸阅读器</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="features.css?v=2">
+  <link rel="stylesheet" href="features.css?v=4">
   <link rel="stylesheet" href="skins.css">
   <link rel="stylesheet" href="courtyard.css">
   <script>
@@ -48,6 +49,7 @@
       <button class="tab" data-tab="garden">书斋花圃</button>
       <button class="tab" data-tab="cards">名场面卡册</button>
       <button class="tab" data-tab="chars">角色卡</button>
+      <button class="tab" data-tab="scenes">场景</button>
     </nav>
     <div class="wallet">
       <span title="书币：读书、收藏都会得到，可在花坊商店兑换"><i class="ic coin" aria-hidden="true"></i><span class="sr-only">书币</span><b id="w-coins">0</b></span>
@@ -73,7 +75,7 @@
         <label class="btn primary">导入
           <input type="file" id="file-input" accept=".txt,.epub,text/plain,application/epub+zip" hidden>
         </label>
-        <button class="btn ghost" id="btn-readest" data-readest title="和 Readest 互相搬书、对进度">Readest</button>
+        <button class="btn ghost" id="btn-readest" hidden data-readest title="和 Readest 互相搬书、对进度">Readest</button>
         <select id="book-select" title="书架"></select>
         <span class="spacer"></span>
         <button class="btn ghost" id="btn-zen" title="沉浸模式（Z）">沉浸</button>
@@ -115,6 +117,12 @@
         </label>
         <label>自定义 <input type="color" id="set-bg"></label>
         <button class="btn ghost small" id="btn-bg-reset">跟随主题</button>
+      </div>
+      <h4>字色</h4>
+      <div class="swatches inks" id="inks" role="group" aria-label="正文字色"></div>
+      <div class="inline">
+        <label>自定义 <input type="color" id="set-ink"></label>
+        <small class="muted" id="ink-note"></small>
       </div>
     </section>
 
@@ -182,7 +190,7 @@
         <label class="btn ghost small">导入存档
           <input type="file" id="save-input" accept=".json,application/json" hidden>
         </label>
-        <button class="btn ghost small" data-readest>Readest 往来</button>
+        <button class="btn ghost small" data-readest hidden>Readest 往来</button>
         <button class="btn ghost small danger" id="btn-remove-book">移出当前书籍</button>
       </div>
     </section>
@@ -306,6 +314,11 @@
     <div id="chars-root"></div>
   </main>
 
+  <!-- ===== 场景与大地图 ===== -->
+  <main id="tab-scenes" class="panel">
+    <div id="scenes-root"></div>
+  </main>
+
   <dialog id="garden-dialog">
     <h3 id="dialog-title"></h3>
     <p class="muted" id="dialog-hint"></p>
@@ -361,6 +374,7 @@
     <p id="pick-note"></p>
     <p class="muted" id="pick-source"></p>
     <div class="dialog-actions">
+      <button type="button" class="btn" id="btn-pick-jump">跳回原文</button>
       <button type="button" class="btn primary" id="btn-pick-again">再拾一笺</button>
       <form method="dialog"><button class="btn ghost">合上</button></form>
     </div>
@@ -444,7 +458,8 @@
   <script src="reading.js"></script>
   <script src="pages.js"></script>
   <script src="ai.js"></script>
-  <script src="characters.js?v=2"></script>
+  <script src="characters.js?v=5"></script>
+  <script src="world.js?v=1"></script>
   <script src="studio.js"></script>
   <script src="readest.js"></script>
   <script src="app.js"></script>

@@ -19,6 +19,9 @@ const PAPERS = [
   ['墨夜', '#1e1f22', '#c8c2b4'],
 ];
 
+/* 正文字色：只在用户点选时改变，换皮肤、换背景都不动它 */
+const INKS = [['随纸色', null], ['墨黑', '#1f1b17'], ['暖白', '#f7f0e1'], ['柔灰', '#b9b4aa']];
+
 const SUN_PER_CHARS = 200;  // 每读这么多字得 1 阳光
 const VIRTUAL_CHAPTER = 50; // 识别不到章节时，每 50 段算一章
 
@@ -56,7 +59,7 @@ function defaultState() {
     refs: [],                                       // 常用参考图 {id, name, kind, strength}，图片在 IndexedDB
     settings: {
       theme: 'paper', font: 'song', localFont: '', size: 19, line: 2, width: 1040, spread: true,
-      bg: null, veil: 75, bright: 100,
+      bg: null, ink: null, veil: 75, bright: 100,
       bgPick: '', bgScope: 'page', bgTile: false, pageY: 50, pageTune: {}, pagesGone: [],   // 书页背景，见 pages.js
       justify: true, indent: true, paraGap: 0.9, letter: 0,
       spotlight: false, dialog: false, card: false, sound: false, motion: true, lyric: true, customSkin: null, skinTrail: [],
@@ -72,6 +75,7 @@ function normalizeSettings(saved, d) {
     if (typeof value === 'boolean' && typeof out[key] !== 'boolean') out[key] = value;
   }
   if (!/^#[0-9a-f]{6}$/i.test(out.bg ?? '')) out.bg = null;
+  if (!/^#[0-9a-f]{6}$/i.test(out.ink ?? '')) out.ink = null;
   if (saved && saved.spread === undefined) out.width = Math.max(out.width, d.width);   // 第一次铺满整页时，正文跟着放宽
   if (out.bgPick !== 'mine' && !isMyPage(out.bgPick) && !PAGES.some(p => p.id === out.bgPick)) out.bgPick = '';
   out.pageTune = { ...(out.pageTune?.constructor === Object ? out.pageTune : {}) };
@@ -146,7 +150,7 @@ function normalizeProfile(saved, d, data) {
     joinedAt: Number.isFinite(saved?.joinedAt) ? saved.joinedAt : Math.min(d.joinedAt, ...earliest),
     lastReadAt: Number.isFinite(p.lastReadAt) ? p.lastReadAt : null,
     // 素笺框原是默认戴上的；没有主动选过框的旧存档改成只留头像
-    activeFrame: FRAMES.some(f => f.id === p.activeFrame) && !(p.activeFrame === 'plain' && saved?.framesGone === undefined) ? p.activeFrame : 'none',
+    activeFrame: p.activeFrame === 'phoenix' ? 'phoenix2' : FRAMES.some(f => f.id === p.activeFrame) && !(p.activeFrame === 'plain' && saved?.framesGone === undefined) ? p.activeFrame : 'none',
     framesGone: FRAMES.map(f => f.id).filter(id => Array.isArray(p.framesGone) && p.framesGone.includes(id)),
     pinnedBadges: (Array.isArray(p.pinnedBadges) ? p.pinnedBadges : [])
       .filter(name => BADGES.some(b => b.name === name)).slice(0, MAX_PINNED),
@@ -219,7 +223,7 @@ function saveSoon() {
 function save() {
   clearTimeout(saveTimer);
   saveTimer = 0;
-  checkUnlocks();
+  try { checkUnlocks(); } catch (e) { console.error('解锁检查出错，不影响存档', e); }
   try {
     localStorage.setItem(STATE_KEY, JSON.stringify(state));
     return true;
@@ -842,6 +846,13 @@ function inkFor(hex) {
   return r * .299 + g * .587 + b * .114 > 140 ? '#3b332a' : '#d8d3c6';
 }
 
+/** 两个颜色的对比度，1 到 21 */
+function contrast(a, b) {
+  const lum = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + .05) / (lo + .05);
+}
+
 function fontStack(s) {
   if (s.font === 'local' && s.localFont) return `"${s.localFont.replace(/["\\]/g, '')}", ${FONTS.song}`;
   if (fontList.some(f => f.id === s.font)) return `"${fontFamily(s.font)}", ${FONTS.song}`;
@@ -885,6 +896,15 @@ function applySettings() {
     root.style.removeProperty('--read-bg');
     root.style.removeProperty('--read-ink');
   }
+  if (s.ink) root.style.setProperty('--read-ink', s.ink);
+  const paper = s.bg ?? SKINS.find(k => k.id === s.theme).bg, picture = document.body.classList.contains('has-page') || document.body.classList.contains('has-bg');
+  document.querySelectorAll('#inks .swatch').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.ink === (s.ink ?? ''));
+    b.style.background = b.dataset.ink && contrast(b.dataset.ink, paper) < 3 ? (contrast(b.dataset.ink, '#26252b') >= 3 ? '#26252b' : '#f4ecdc') : paper;
+    b.style.color = b.dataset.ink || (PAPERS.find(p => p[1] === s.bg)?.[2] ?? inkFor(paper));
+  });
+  $('#set-ink').value = s.ink ?? PAPERS.find(p => p[1] === s.bg)?.[2] ?? inkFor(paper);
+  $('#ink-note').textContent = !s.ink || contrast(s.ink, paper) >= 3 ? '' : picture ? '遮罩用的是纸色，浅字配深纸色更清楚' : '和现在的纸色太接近，换个深浅相反的纸色会更清楚';
 
   const select = $('#set-font');
   select.querySelectorAll('[data-custom]').forEach(o => o.remove());
@@ -1010,6 +1030,12 @@ function bindSettings() {
     b.style.color = ink;
     return b;
   }));
+  $('#inks').replaceChildren(...INKS.map(([name, ink]) => {
+    const b = button(name, () => changeSettings({ ink }), 'swatch');
+    b.dataset.ink = ink ?? '';
+    return b;
+  }));
+  $('#set-ink').addEventListener('input', e => changeSettings({ ink: e.target.value }));
   const applyLocal = () => {
     const name = $('#set-localFont').value.trim();
     changeSettings({ localFont: name, font: name ? 'local' : 'song' });
@@ -1086,6 +1112,14 @@ function fromDataURL(url) {
 
 async function exportSave() {
   const data = { app: 'yuedu', version: 2, exportedAt: new Date().toISOString(), state, books: {}, assets: {} };
+  try {
+    const wRaw = localStorage.getItem('shuzhai_world_v1');
+    if (wRaw) data.worldData = JSON.parse(wRaw);
+  } catch {}
+  try {
+    const sRaw = localStorage.getItem('shuzhai_styles_v1');
+    if (sRaw) data.styleLibrary = JSON.parse(sRaw);
+  } catch {}
   for (const b of state.books) {
     for (const key of [b.id, `${b.id}:toc`]) {
       const text = await DB.get('books', key);
@@ -1093,12 +1127,19 @@ async function exportSave() {
     }
   }
   const font = fontList.find(f => f.id === state.settings.font);   // 字体很大，只带正在用的这一款
-  for (const key of [...(font ? [font.id] : []), ...LOCAL_IMAGES, ...myPages.map(p => p.id), ...pictureKeys(state)]) {
+  const worldAssetKeys = [];
+  if (data.worldData && typeof data.worldData === 'object') {
+    for (const sc of data.worldData.scenes ?? []) if (sc?.imageAssetId) worldAssetKeys.push(sc.imageAssetId);
+    for (const it of data.worldData.items ?? []) if (it?.iconAssetId) worldAssetKeys.push(it.iconAssetId);
+    for (const bg of Object.values(data.worldData.mapBgs ?? {})) if (typeof bg === 'string' && bg) worldAssetKeys.push(bg);
+  }
+  const assetKeys = [...new Set([...(font ? [font.id] : []), ...LOCAL_IMAGES, ...myPages.map(p => p.id), ...pictureKeys(state), ...worldAssetKeys])];
+  for (const key of assetKeys) {
     const record = await DB.get('assets', key);
     if (record) data.assets[key] = { name: record.name, data: await toDataURL(record.blob) };
   }
   downloadBlob(new Blob([JSON.stringify(data)], { type: 'application/json' }), `书斋存档-${dayKey(Date.now())}.json`);
-  toast('存档已导出');
+  toast('存档已导出（含角色卡、场景、物件与画风串）');
 }
 
 async function importSave(file) {
@@ -1129,6 +1170,12 @@ async function importSave(file) {
     }
     localStorage.setItem(`${STATE_KEY}.before-import`, JSON.stringify(state));
     localStorage.setItem(STATE_KEY, JSON.stringify(normalize(data.state)));
+    if (data.worldData && typeof data.worldData === 'object') {
+      localStorage.setItem('shuzhai_world_v1', JSON.stringify(data.worldData));
+    }
+    if (Array.isArray(data.styleLibrary)) {
+      localStorage.setItem('shuzhai_styles_v1', JSON.stringify(data.styleLibrary));
+    }
   } catch (e) {
     return toast('导入失败，当前进度未改动');
   }
@@ -1149,6 +1196,7 @@ function switchTab(name) {
   if (name === 'garden') renderGarden();
   if (name === 'cards') renderCards();
   if (name === 'chars') renderCharacters();
+  if (name === 'scenes') renderScenes();
   if (name === 'read') return scrollToCurrent();
   window.scrollTo(0, 0);
   releaseSlips();

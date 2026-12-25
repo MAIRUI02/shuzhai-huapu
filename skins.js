@@ -16,7 +16,7 @@ const SKINS = [
   { id: 'laceblue',   name: '雾蓝信笺', tag: '复古', cats: ['复古'],         bg: '#f8f6f0' },
   { id: 'fadedverse', name: '褪色旧诗', tag: '复古', cats: ['复古'],         bg: '#f5f0df' },
   { id: 'afterglow',  name: '蓝夜余辉', tag: '暗夜', cats: ['暗夜'],         bg: '#121a3c' },
-  { id: 'y2kpink',    name: '千禧甜窗', tag: 'Y2K',  cats: ['Y2K'],          bg: '#fff7f5' },
+  { id: 'y2kpink',    name: '千禧甜窗', tag: 'Y2K',  cats: ['Y2K'],          bg: '#fff8fa', cover: 'y2k-desk' },
   { id: 'goldfish',   name: '金鳞旧梦', tag: '梦核', cats: ['梦核'],         bg: '#f2faf5' },
   { id: 'sonnet-rose', name: '十四行诗 · 玫瑰', tag: '复古', cats: ['复古'], bg: '#fffcfb' },
 ];
@@ -276,6 +276,13 @@ async function importSkin(file) {
 }
 
 function bindSkins() {
+  // 千禧甜窗的弹窗：标题栏右边的 × 画在边框里，点它就关
+  document.addEventListener('click', e => {
+    const box = e.target;
+    if (state.settings.theme !== 'y2kpink' || box.nodeName !== 'DIALOG') return;
+    const r = box.getBoundingClientRect(), x = r.right - e.clientX, y = e.clientY - r.top;
+    if (x > 4 && x < 32 && y > 4 && y < 32) box.close();
+  });
   $('#set-theme').replaceChildren(...SKINS.map(s => new Option(s.name, s.id)));
   $('#skin-cat').replaceChildren(...SKIN_CATS.slice(1).map(c => new Option(c, c)));
   document.querySelectorAll('[data-skins]').forEach(b => b.addEventListener('click', openSkins));
