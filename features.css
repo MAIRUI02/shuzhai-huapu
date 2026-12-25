@@ -432,53 +432,126 @@ input[type="checkbox"] { accent-color: var(--accent); }
   .world-explore-badge { display: none; }
 }
 
-/* ===== 场景页：和角色卡同一套骨架，外观由各皮肤的变量和 skins.css 决定 ===== */
-#tab-scenes { padding: 20px 18px 72px; }
-.world-bar { gap: 10px 12px; margin-bottom: 18px; padding: 9px 14px; background: linear-gradient(var(--surface), var(--surface)), var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); }
-.world-bar .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-.world-bar select, :is(.world-scene-panel, .world-item-detail) :is(input[type="text"], select, textarea) { color: var(--ink); background: var(--field); }
-.world-actions { padding: 0 2px; }
-/* 说明文字直接落在皮肤背景上时，垫一块纸 */
-.world-actions > .muted, .world-card-grid > .muted, .world-item-list > .muted, .world-queue-list > .muted {
-  margin: 0; padding: 8px 14px; font-size: 13px; line-height: 1.8; background: linear-gradient(var(--surface), var(--surface)), var(--bg); border: 1px dashed var(--line); border-radius: calc(var(--radius) * .5);
+/* ===== 场景页：一张摊开的测绘手稿 =====
+ * 每套皮肤只给三种颜色（skins.css 里的 --m-paper 纸、--m-ink 墨、--m-mark 点缀）和一张同色星图
+ * （assets/map/<皮肤>.svg，由 _drafts/map-chart/export.py 生成），其余深浅都由墨色调淡。 */
+:root { --m-paper: #f3ecdc; --m-ink: #2a251f; --m-mark: #a63c2c; --m-chart: url("assets/map/paper.svg"); }   /* 皮肤没写时的底色 */
+#tab-scenes { --map-off: 200px; max-width: clamp(1180px, calc((100vh - var(--map-off)) * 1.667 + 560px), 1480px); padding: 16px 20px 64px; }
+#scenes-root, #scenes-root .world-map-parchment {
+  --ink: var(--m-ink); --seal: var(--m-mark); --bg: var(--m-paper); --sheet: var(--m-paper); --raised: var(--m-paper); --field: var(--m-paper);
+  --muted: color-mix(in srgb, var(--m-ink) 82%, var(--m-paper)); --line: color-mix(in srgb, var(--m-ink) 42%, var(--m-paper)); --faint: color-mix(in srgb, var(--m-ink) 17%, var(--m-paper));
+  --surface: color-mix(in srgb, var(--m-ink) 4%, var(--m-paper)); --accent: var(--m-ink); --accent-ink: var(--m-paper);
+  --tint: color-mix(in srgb, var(--m-ink) 6%, transparent); --tint-strong: color-mix(in srgb, var(--m-ink) 13%, transparent);
 }
-.world-actions > .muted { flex: 1 1 320px; } .world-actions > .muted + .spacer { display: none; }
-.world-actions .btn:not(.primary) { background-color: var(--raised); }
-:is(.world-card-grid, .world-item-list, .world-queue-list) > .muted { grid-column: 1 / -1; padding: 22px 18px; font-size: 14px; }
+#scenes-root {
+  --radius: 0px; --band: 22px; --t5: 5px; --t1: 3px;   /* 后三个是刻度边的宽度，和中、短刻度的长度 */
+  position: relative; padding: 2px 26px 30px; color: var(--ink); background: var(--m-paper);
+  border: 1px solid var(--ink); box-shadow: 0 0 0 5px var(--m-paper), 0 0 0 6px var(--line), 0 16px 44px rgba(0, 0, 0, .28);
+}
+/* 页眉：书名是题签，分页是文字 */
+#scenes-root .world-bar { position: relative; align-items: flex-end; gap: 0 30px; margin: 0 0 17px; padding: 0; color: var(--ink); background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
+#scenes-root .world-bar::after { content: ""; position: absolute; inset: auto 0 -5px; border-bottom: 1px solid var(--line); pointer-events: none; }
+#scenes-root .world-bar .spacer { display: none; }
+#scenes-root .world-bar select {
+  order: -1; appearance: none; max-width: 100%; padding: 8px 26px 6px 0; font-size: 23px; line-height: 1.4; letter-spacing: 2px; color: var(--ink); cursor: pointer; border: 0; border-radius: 0; box-shadow: none;
+  background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 9px top 25px / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 3px top 25px / 6px 6px no-repeat;
+}
+#scenes-root .world-bar option { font-size: 15px; letter-spacing: 0; }
+#scenes-root .world-bar .chips { display: flex; gap: 26px; margin-left: auto; }
+#scenes-root .world-bar .btn { position: relative; min-height: 0; padding: 13px 0 10px; font-size: 15px; letter-spacing: 1px; color: var(--muted); background: none; border: 0; border-radius: 0; box-shadow: none; }
+#scenes-root .world-bar .btn:is(:hover, .primary) { color: var(--ink); }
+#scenes-root .world-bar .btn.primary::after { content: ""; position: absolute; inset: auto 0 -2px; height: 4px; background: var(--seal); }
+/* 操作：线条和文字，不做胶囊按钮 */
+#scenes-root .world-actions { gap: 6px 26px; margin: 0 0 11px; padding: 0; }
+#scenes-root :is(.world-actions, .world-scene-panel) .btn { display: inline-flex; align-items: center; min-height: 0; padding: 3px 0; font-size: 14px; letter-spacing: .5px; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+#scenes-root :is(.world-actions, .world-scene-panel) .btn:hover { color: var(--seal); border-color: var(--seal); }
+#scenes-root :is(.world-actions, .world-scene-panel) .btn.primary { padding: 4px 13px; color: var(--m-paper); background: var(--ink); border: 0; outline: 0; }
+#scenes-root :is(.world-actions, .world-scene-panel) .btn.primary:hover { color: var(--m-paper); background: var(--seal); }
+#scenes-root .btn:focus-visible { outline: 1.5px solid var(--seal); outline-offset: 3px; }
+.world-actions > .muted { font-size: 13px; line-height: 1.8; }
+:is(.world-card-grid, .world-item-list, .world-queue-list) > .muted { grid-column: 1 / -1; margin: 0; padding: 22px 0; font-size: 14px; line-height: 1.9; }
 
-/* 大地图基础底：皮肤自己的纸色加浅格；用户上传的底图盖在上面 */
-.world-map-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; }
-.world-map-stage { aspect-ratio: 16 / 10; min-height: 0; background:
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--line) 42%, transparent) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--line) 42%, transparent) 0 1px, transparent 1px 44px),
-    linear-gradient(var(--surface), var(--surface)), var(--bg); border: var(--border-width) var(--border-style) var(--line); box-shadow: var(--card-shadow); }
+/* 版面：左图右注。图按窗口高度定大小，一屏看全，余下的宽度给批注 */
+.world-map-layout { position: relative; grid-template-columns: clamp(520px, calc((100vh - var(--map-off)) * 1.6667), calc(100% - 374px)) minmax(0, 1fr); gap: 34px; align-items: stretch; }
+#scenes-root .world-map-stage { aspect-ratio: 5 / 3; min-height: 0; align-self: start; border: 2px solid var(--ink); border-radius: 0; box-shadow: none; background: var(--m-chart) center / 100% 100% no-repeat, var(--m-paper); touch-action: pan-y; }
+#scenes-root .world-map-stage.world-map-parchment { --m-paper: #ead9b4; --m-ink: #33271a; --m-mark: #a63c2c; background: url("assets/map/paper.svg") center / 100% 100% no-repeat, radial-gradient(circle at 50% 45%, #efe3c6, #d4bc90); }
+/* 折痕与计里画方；用户上传的底图铺在它们下面 */
 .world-map-bg { opacity: 1; }
-.world-map-route { color: var(--route, var(--seal)); }
-.world-map-route polyline { vector-effect: non-scaling-stroke; stroke-width: 2.5px; stroke-dasharray: 1 8; stroke-linecap: round; }
-.map-empty { inset: auto 50% 50% auto; transform: translate(50%, 50%); width: min(24em, 84%); padding: 14px 18px; line-height: 1.8; color: var(--ink); background: linear-gradient(var(--raised), var(--raised)), var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .6); }
-/* 图钉：针尖就落在所记的坐标上 */
-.map-pin { transform: translate(-50%, -30px); gap: 5px; touch-action: none; }
-.map-pin::before { content: ""; position: absolute; inset: -8px -6px; }
-.map-pin .pin-dot, .map-pin.active .pin-dot {
-  position: relative; width: 24px; height: 24px; margin: 0 0 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); transform-origin: 50% 50%;
-  background: var(--pin, var(--accent)); border: 2px solid var(--pin-edge, #fff); box-shadow: -2px 3px 5px rgba(0, 0, 0, .38); transition: scale .18s;
-}
-.map-pin .pin-dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--pin-edge, #fff); }
-.map-pin.active .pin-dot { background: var(--pin-on, var(--seal)); scale: 1.18; }
+.world-map-bg::before { content: ""; position: absolute; inset: 0; --g: color-mix(in srgb, var(--ink) 11%, transparent); --f: color-mix(in srgb, var(--ink) 9%, transparent); background:
+  linear-gradient(90deg, transparent calc(33.333% - 26px), var(--f) 33.333%, transparent calc(33.333% + .5px)), linear-gradient(90deg, transparent calc(66.667% - .5px), var(--f) 66.667%, transparent calc(66.667% + 26px)),
+  repeating-linear-gradient(90deg, var(--g) 0 1px, transparent 1px 10%), repeating-linear-gradient(var(--g) 0 1px, transparent 1px 16.6667%); }
+/* 四边刻度：横向百等分，纵向六十等分，和地点坐标同一套尺 */
+.world-map-bg::after { content: ""; position: absolute; inset: 0;
+  --x: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 1%); --x5: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 5%); --x10: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10%);
+  --y: repeating-linear-gradient(var(--line) 0 1px, transparent 1px 1.66667%); --y5: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 8.33333%); --y10: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 16.6667%);
+  --l: linear-gradient(var(--ink), var(--ink)); --p: linear-gradient(var(--m-paper), var(--m-paper));
+  background:
+    var(--l) 0 var(--band) / 100% 1px, var(--l) 0 calc(100% - var(--band)) / 100% 1px, var(--l) var(--band) 0 / 1px 100%, var(--l) calc(100% - var(--band)) 0 / 1px 100%,
+    var(--x10) 0 0 / 100% var(--band), var(--x5) 0 0 / 100% var(--t5), var(--x) 0 0 / 100% var(--t1), var(--x10) 0 100% / 100% var(--band), var(--x5) 0 100% / 100% var(--t5), var(--x) 0 100% / 100% var(--t1),
+    var(--y10) 0 0 / var(--band) 100%, var(--y5) 0 0 / var(--t5) 100%, var(--y) 0 0 / var(--t1) 100%, var(--y10) 100% 0 / var(--band) 100%, var(--y5) 100% 0 / var(--t5) 100%, var(--y) 100% 0 / var(--t1) 100%,
+    var(--p) 0 0 / 100% var(--band), var(--p) 0 100% / 100% var(--band), var(--p) 0 0 / var(--band) 100%, var(--p) 100% 0 / var(--band) 100%;
+  background-repeat: no-repeat; }
+.world-map-stage::before, .world-map-stage::after { position: absolute; z-index: 1; pointer-events: none; font-size: 13px; line-height: var(--band); text-align: justify; text-align-last: justify; }
+.world-map-stage::before { content: "甲乙丙丁戊己庚辛壬癸"; top: 0; left: max(5% - .5em, var(--band) + 5px); right: max(5% - .5em, var(--band) + 5px); }
+.world-map-stage::after { content: "子丑寅卯辰巳"; writing-mode: vertical-rl; left: 0; top: max(8.333% - .5em, var(--band) + 4px); bottom: max(8.333% - .5em, var(--band) + 4px); }
+/* 题签与印：放在版面上，换了自己的底图也还在 */
+.world-map-layout::before, .world-map-layout::after { position: absolute; z-index: 1; grid-area: 1 / 1 / 2 / 2; pointer-events: none; writing-mode: vertical-rl; }
+.world-map-layout::before { content: "场景舆图"; right: 40px; top: 38px; font-size: 28px; line-height: 1; letter-spacing: 9px; color: var(--m-ink); text-shadow: 0 0 3px var(--m-paper), 0 0 5px var(--m-paper), 0 0 5px var(--m-paper), 0 0 8px var(--m-paper); }
+.world-map-layout::after { content: "书斋"; right: 43px; top: 196px; padding: 5px 4px 4px; font-size: 13px; line-height: 1.1; letter-spacing: 1px; color: var(--m-paper); background: var(--m-mark); box-shadow: inset 0 0 0 1px var(--m-mark), inset 0 0 0 2px var(--m-paper); }
+.world-map-layout:has(> .world-map-parchment)::before { color: #33271a; text-shadow: 0 0 3px #ead9b4, 0 0 5px #ead9b4, 0 0 5px #ead9b4, 0 0 8px #ead9b4; }
+.world-map-layout:has(> .world-map-parchment)::after { color: #ead9b4; background: #a63c2c; box-shadow: inset 0 0 0 1px #a63c2c, inset 0 0 0 2px #ead9b4; }
+.map-empty { inset: auto 50% 50% auto; transform: translate(50%, 50%); width: min(24em, 84%); padding: 14px 18px; line-height: 1.8; color: var(--ink); background: var(--m-paper); border: 1px solid var(--line); }
+/* 按阅读先后连成的星座 */
+.world-map-route { color: var(--seal); }
+.world-map-route polyline { vector-effect: non-scaling-stroke; stroke-width: 1.4px; stroke-dasharray: none; }
+/* 地点是测点：圆心就是所记的坐标，按得到的范围有 44 像素 */
+.map-pin { z-index: 2; display: block; width: 0; height: 0; transform: none; isolation: isolate; touch-action: none; }
+.map-pin::before { content: ""; position: absolute; inset: -22px; border-radius: 50%; }
+.map-pin .pin-dot, .map-pin.active .pin-dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border: 1.2px solid var(--ink); border-radius: 50%; background: radial-gradient(circle, var(--ink) 2.6px, var(--m-paper) 3.4px); box-shadow: none; }
+.pin-dot::before { content: ""; position: absolute; inset: -8px; --t: linear-gradient(var(--ink), var(--ink)); background: var(--t) 50% 0 / 1px 5px no-repeat, var(--t) 50% 100% / 1px 5px no-repeat, var(--t) 0 50% / 5px 1px no-repeat, var(--t) 100% 50% / 5px 1px no-repeat; }
+.map-pin:is(:hover, .active) .pin-dot { border-color: var(--seal); background: radial-gradient(circle, var(--seal) 4.4px, var(--m-paper) 5.2px); }
 .map-pin.active { z-index: 3; }
-.map-pin:hover .pin-dot { scale: 1.12; }
-.map-pin .pin-label, .map-pin.active .pin-label { padding: 2px 9px; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--ink); background: linear-gradient(var(--raised), var(--raised)), var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .4); }
-.map-pin.active .pin-label { border-color: var(--seal); box-shadow: 0 0 0 1px var(--seal); }
+/* 选中：两条准线拉到边上的刻度 */
+.map-pin.active .pin-dot::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 3000px; height: 3000px; transform: translate(-50%, -50%); pointer-events: none; opacity: .7; background: linear-gradient(var(--seal), var(--seal)) 50% 0 / 1.2px 100% no-repeat, linear-gradient(var(--seal), var(--seal)) 0 50% / 100% 1.2px no-repeat; }
+.map-pin:focus-visible { outline: 0; } .map-pin:focus-visible .pin-dot { outline: 1.5px solid var(--seal); outline-offset: 9px; }
+.map-pin .pin-label, .map-pin.active .pin-label { position: absolute; left: 13px; top: 0; transform: translateY(-50%); writing-mode: vertical-rl; inline-size: max-content; max-inline-size: 11.5em; padding: 7px 3px; white-space: normal; overflow-wrap: anywhere; font-size: 18px; font-weight: 400; line-height: 1.15; letter-spacing: 3px; color: var(--ink); background: radial-gradient(closest-side, var(--m-paper) 62%, transparent); border: 0; border-radius: 0; box-shadow: none; text-shadow: 0 0 2px var(--m-paper), 0 0 3px var(--m-paper), 0 0 5px var(--m-paper), 0 0 5px var(--m-paper); }
+.map-pin.active .pin-label { color: var(--seal); }
+/* 靠边的地名换个方向排，免得被图边裁掉。坐标写在行内样式里，按数字认；拖动时浏览器会多写一个空格，所以各写两遍 */
+.map-pin:is([style*="top:6%"], [style*="top: 6%"], [style*="top:6."], [style*="top: 6."], [style*="top:7%"], [style*="top: 7%"], [style*="top:7."], [style*="top: 7."], [style*="top:8%"], [style*="top: 8%"], [style*="top:8."], [style*="top: 8."], [style*="top:9%"], [style*="top: 9%"], [style*="top:9."], [style*="top: 9."], [style*="top:1"], [style*="top: 1"], [style*="top:2"], [style*="top: 2"]) .pin-label { top: -14px; transform: none; }
+.map-pin:is([style*="top:7"], [style*="top: 7"], [style*="top:8"], [style*="top: 8"], [style*="top:9"], [style*="top: 9"]):not([style*="top:6%"], [style*="top: 6%"], [style*="top:6."], [style*="top: 6."], [style*="top:7%"], [style*="top: 7%"], [style*="top:7."], [style*="top: 7."], [style*="top:8%"], [style*="top: 8%"], [style*="top:8."], [style*="top: 8."], [style*="top:9%"], [style*="top: 9%"], [style*="top:9."], [style*="top: 9."]) .pin-label { top: auto; bottom: -14px; transform: none; }
+.map-pin:is([style*="left:9"], [style*="left: 9"]):not([style*="left:9%"], [style*="left: 9%"], [style*="left:9."], [style*="left: 9."]) .pin-label { left: auto; right: 13px; }
 
-/* 标注、物件、工坊 */
-.world-scene-panel, .world-item-detail, .ws-sec { position: relative; gap: 14px; padding: 22px 22px 24px; background: linear-gradient(var(--surface), var(--surface)), var(--bg); border: var(--border-width) var(--border-style) var(--line); box-shadow: var(--card-shadow); }
-:is(.world-scene-panel, .world-item-detail) > p.muted { margin: 0; padding: 34px 6px; text-align: center; line-height: 1.9; }
+/* 批注：不是卡片，是图边上带尺的一栏 */
+.world-scene-panel { position: relative; display: flex; flex-direction: column; gap: 13px; padding: 0 0 0 28px; background: none; border: 0; border-radius: 0; }
+.world-scene-panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 11px; border-left: 1px solid var(--ink); pointer-events: none; background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 50px) 0 0 / 11px 100% no-repeat, repeating-linear-gradient(var(--line) 0 1px, transparent 1px 10px) 0 0 / 5px 100% no-repeat; }
+.world-scene-panel.standalone { margin-top: 26px; }
+.world-scene-panel .scene-detail-head { flex-direction: row-reverse; align-items: flex-end; gap: 16px; }
+.world-scene-panel .scene-head-info { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+#scenes-root .world-scene-panel :is(input[type="text"], select, textarea) { color: var(--ink); background-color: transparent; border: 0; border-radius: 0; box-shadow: none; }
+#scenes-root #sf-name { width: 100%; padding: 0 0 4px; font-size: 30px; line-height: 1.25; letter-spacing: 3px; border-bottom: 1px solid var(--ink); }
+#scenes-root #sf-cat { appearance: none; width: auto; padding: 0 16px 0 0; font-size: 14px; letter-spacing: 2px; color: var(--seal); cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--seal) 50%) right 5px top 9px / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--seal) 50%) right 0 top 9px / 5px 5px no-repeat; }
+#scenes-root .world-scene-panel .scene-thumb { position: relative; flex: none; overflow: visible; width: 92px; height: 74px; font-size: 34px; color: var(--line); background: none; border: 1px solid var(--line); border-radius: 0; outline: 0; }
+.world-scene-panel .scene-thumb::before { content: ""; position: absolute; inset: -5px; pointer-events: none; --c: linear-gradient(var(--ink), var(--ink)); background: var(--c) 0 0 / 12px 1px, var(--c) 0 0 / 1px 12px, var(--c) 100% 0 / 12px 1px, var(--c) 100% 0 / 1px 12px, var(--c) 0 100% / 12px 1px, var(--c) 0 100% / 1px 12px, var(--c) 100% 100% / 12px 1px, var(--c) 100% 100% / 1px 12px; background-repeat: no-repeat; }
+.world-scene-panel .field-block { gap: 2px; font-size: 13px; color: var(--muted); }
+#scenes-root .world-scene-panel textarea { width: 100%; padding: 0; resize: vertical; font: 18px/31px "KaiTi", "STKaiti", "Kaiti SC", var(--serif); border-top: 1px solid var(--faint); background: repeating-linear-gradient(transparent 0 30px, var(--faint) 30px 31px) local; }
+#scenes-root .world-scene-panel #sf-tags { font: 13px/24px Consolas, "Cascadia Mono", monospace; background-image: repeating-linear-gradient(transparent 0 23px, var(--faint) 23px 24px); }
+#scenes-root .world-scene-panel textarea:focus-visible { outline: 0; border-top-color: var(--seal); }
+.world-scene-panel :is(.scene-row, .scene-chars .chips) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+#scenes-root .scene-chars .btn, #scenes-root .scene-chars .btn.primary { padding: 3px 0; color: var(--ink); background: none; border: 0; }
+.scene-chars .btn::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border: 1px solid var(--muted); border-radius: 50%; }
+.scene-chars .btn.primary::before { background: var(--seal); border-color: var(--seal); }
+.world-scene-panel > p.muted { margin: 0; padding: 34px 6px; line-height: 1.9; }
+
+/* 物件、队列、工坊：摆在同一张纸上，外框由各皮肤决定 */
+.world-item-detail, .ws-sec { position: relative; gap: 14px; padding: 22px 22px 24px; background: var(--surface); border: var(--border-width) var(--border-style) var(--line); }
+.world-item-detail > p.muted { margin: 0; padding: 34px 6px; text-align: center; line-height: 1.9; }
+.world-item-detail :is(input[type="text"], select, textarea) { color: var(--ink); background: var(--field); }
 .scene-thumb, .world-card-thumb, .item-thumb { font-family: "Zhi Mang Xing", "KaiTi", serif; font-weight: 400; color: var(--accent); background: radial-gradient(circle at 50% 38%, var(--tint-strong), var(--tint)); }
 .scene-thumb { width: 84px; height: 84px; font-size: 48px; border-radius: calc(var(--radius) * .5); outline: 1px solid var(--line); outline-offset: 3px; }
 .scene-detail-head { gap: 16px; }
 .world-card-thumb { height: 128px; font-size: 62px; border-radius: calc(var(--radius) * .4); }
 .item-thumb { width: 50px; height: 50px; font-size: 28px; border-radius: calc(var(--radius) * .4); }
-:is(#sf-name, #if-name) { font-size: 19px !important; letter-spacing: 1px; }
+#if-name { font-size: 19px !important; letter-spacing: 1px; }
 .scene-chars { display: grid; gap: 7px; } .scene-chars .chips, .ws-sec .chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .world-card-grid { grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); gap: 16px; }
 .world-card, .world-item-row, .queue-row { background: linear-gradient(var(--surface), var(--surface)), var(--bg); border-radius: calc(var(--radius) * .7); transition: transform .18s; }
@@ -507,14 +580,23 @@ input[type="checkbox"] { accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { :is(.world-card, .world-item-row, .showcase-chip, .pin-dot) { transition: none !important; } }
 body.no-motion :is(.world-card, .world-item-row, .showcase-chip, .pin-dot) { transition: none !important; }
 @media (max-width: 860px) {
-  #tab-scenes { padding: 14px 12px 48px; }
-  .world-map-layout, .world-items-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .world-map-stage { aspect-ratio: 4 / 3; }
-  .world-bar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; } .world-bar .chips .btn { flex: none; }
+  #tab-scenes, html[data-theme] #tab-scenes { --map-off: 0px; padding: 14px 12px 48px; }
+  #scenes-root { --band: 9px; --t5: 9px; --t1: 0px; padding: 0 14px 22px; }
+  .world-map-layout, .world-items-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #scenes-root .world-bar select { padding: 8px 24px 0 0; font-size: 21px; }
+  #scenes-root .world-bar .chips { flex-wrap: nowrap; width: 100%; margin: 0; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  #scenes-root .world-bar .btn { flex: none; min-height: 44px; } #scenes-root .world-bar .btn.primary::after { bottom: 0; }
+  #scenes-root :is(.world-actions, .world-scene-panel) .btn { min-height: 40px; }
+  .world-map-stage::before, .world-map-stage::after, .world-map-layout::after { content: none; }
+  .world-map-layout::before { right: 17px; top: 18px; font-size: 17px; letter-spacing: 4px; }
+  .map-pin .pin-label, .map-pin.active .pin-label { left: 9px; padding: 4px 2px; font-size: 14px; letter-spacing: 1px; }
+  .map-pin .pin-dot, .map-pin.active .pin-dot { left: -6px; top: -6px; width: 12px; height: 12px; background: radial-gradient(circle, var(--ink) 2px, var(--m-paper) 2.6px); } .pin-dot::before { inset: -6px; }
+  .map-pin.active .pin-dot { background: radial-gradient(circle, var(--seal) 3px, var(--m-paper) 3.8px); }
+  .world-scene-panel { padding-left: 24px; } #scenes-root :is(#sf-cat, #sf-tags) { font-size: 16px; }
   .world-item-list { display: flex; overflow-x: auto; padding: 2px 2px 8px; } .world-item-row { flex: 0 0 200px; } .world-item-list > .muted { flex: 1; }
   .item-grid-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :is(.world-scene-panel, .world-item-detail) :is(input[type="text"], select, textarea) { font-size: 16px; }
-  #tab-scenes .btn.small { min-height: 34px; }
+  .world-item-detail :is(input[type="text"], select, textarea) { font-size: 16px; }
+  #tab-scenes :is(.world-item-detail, .ws-sec, .queue-row) .btn.small { min-height: 34px; }
   .world-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .world-card-thumb { height: 96px; }
   .showcase-row { gap: 12px 18px; padding-inline: 6px; }
 }

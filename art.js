@@ -69,17 +69,14 @@ const avatarSvg = () => svgWrap(`<rect width="100" height="100" fill="#eadfc4"/>
 /* 框画在 136×136 上，头像直径 100 居中（对应 inset: -18%） */
 const frameRings = (outer, inner) => `<circle cx="68" cy="68" r="56" fill="none" stroke="${outer}" stroke-width="2.6"/>
   <circle cx="68" cy="68" r="51.5" fill="none" stroke="${inner}" stroke-width="1"/>`;
-const corners = shape => [0, 90, 180, 270].map(a => `<g transform="rotate(${a} 68 68)">${shape}</g>`).join('');
-const sprig = [[22, 92, 40], [17, 78, 80], [32, 106, 10], [46, 117, -15]].map(([x, y, r]) =>
-  `<ellipse cx="${x}" cy="${y}" rx="8" ry="3.4" fill="#739266" transform="rotate(${r} ${x} ${y})"/>`).join('');
-const blossom = (x, y, r) => [0, 72, 144, 216, 288].map(a =>
-  `<circle cx="${x}" cy="${y - r}" r="${r}" fill="#c4665a" transform="rotate(${a} ${x} ${y})"/>`).join('')
-  + `<circle cx="${x}" cy="${y}" r="${r * .7}" fill="#f1d58a"/>`;
 
 const FRAMES = [
   { id: 'birdcage', name: '笼中蔷薇', verse: '满架蔷薇一院香', how: '', rich: true,
     imagePath: 'assets/frames/birdcage.svg', anim: 'assets/frames/birdcage-anim.svg',
     unlocked: () => true, svg: () => svgWrap(frameRings('#b9657a', '#e9c58c'), '', '0 0 136 136') },
+  { id: 'pearl', name: '珠络寒梅', verse: '苔枝缀玉', how: '', rich: true,
+    imagePath: 'assets/frames/pearl.webp',
+    unlocked: () => true, svg: () => svgWrap(frameRings('#d7c7b3', '#e58aa4'), '', '0 0 136 136') },
   { id: 'bamboo', name: '竹影月窗', verse: '独坐幽篁里', how: '', rich: true,
     imagePath: 'assets/frames/bamboo.svg', anim: 'assets/frames/bamboo-anim.svg',
     unlocked: () => true, svg: () => svgWrap(frameRings('#5f9168', '#d9b25f'), '', '0 0 136 136') },
@@ -92,27 +89,17 @@ const FRAMES = [
   { id: 'phoenix2', name: '凤栖梧桐', verse: '凤凰鸣矣，于彼高冈', how: '读完 3 本书', rich: true,
     imagePath: 'assets/frames/phoenix2.svg', anim: 'assets/frames/phoenix2-anim.svg',
     unlocked: s => Object.keys(s.finishedBooks).length >= 3, svg: () => svgWrap(frameRings('#e8b04a', '#c0432e'), '', '0 0 136 136') },
-  {
-    id: 'plain', name: '素笺', how: '', imagePath: AVATAR.framePath, unlocked: () => true,
-    svg: () => svgWrap(frameRings('#a98a58', '#a98a58')
-      + corners('<path d="M68 6 L72 12 L68 18 L64 12Z" fill="#a8483a"/>'), '', '0 0 136 136'),
-  },
+  { id: 'plain', name: '素笺', verse: '欲寄彩笺兼尺素', how: '', rich: true,
+    imagePath: 'assets/frames/plain.svg',
+    unlocked: () => true, svg: () => svgWrap(frameRings('#b9ab92', '#a63c2c'), '', '0 0 136 136') },
   { id: 'window', name: '海棠花窗', how: '', imagePath: 'assets/scene/frame.png',
     unlocked: () => true, svg: () => svgWrap(frameRings('#755339', '#967556'), '', '0 0 136 136') },
-  {
-    id: 'bloom', name: '花枝', how: '养开第一盆花', imagePath: 'assets/avatar/frame-bloom.png',
-    unlocked: s => s.plants.some(p => p.stage === 3),
-    svg: () => svgWrap(frameRings('#8a6b4a', '#b99a66') + sprig
-      + blossom(27, 102, 6) + blossom(18, 86, 3.6) + blossom(111, 33, 5), '', '0 0 136 136'),
-  },
-  {
-    id: 'gilt', name: '金环', how: '经验树升到三阶', imagePath: 'assets/avatar/frame-gilt.png',
-    unlocked: s => xpOf(s) >= LEVELS[2].xp,
-    svg: () => svgWrap(frameRings('#b08a45', '#d9bd7c')
-      + `<circle cx="68" cy="68" r="62" fill="none" stroke="#b08a45" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 9.74"/>`
-      + corners('<path d="M68 1 Q71 9 79 12 Q71 15 68 23 Q65 15 57 12 Q65 9 68 1Z" fill="#c9a866" stroke="#7d5c2c" stroke-width="1"/>'),
-    '', '0 0 136 136'),
-  },
+  { id: 'bloom', name: '花枝', verse: '一枝红杏出墙来', how: '养开第一盆花', rich: true,
+    imagePath: 'assets/frames/bloom.svg',
+    unlocked: s => s.plants.some(p => p.stage === 3), svg: () => svgWrap(frameRings('#8a7a68', '#d9a7a0'), '', '0 0 136 136') },
+  { id: 'gilt', name: '金环', verse: '七八个星天外', how: '经验树升到三阶', rich: true,
+    imagePath: 'assets/frames/gilt.svg',
+    unlocked: s => xpOf(s) >= LEVELS[2].xp, svg: () => svgWrap(frameRings('#b08a45', '#d9bd7c'), '', '0 0 136 136') },
   { id: 'morning', name: '檐下朝颜', verse: '小檐日日燕飞来', how: '累计读 1 万字', rich: true,
     imagePath: 'assets/frames/morning.webp', anim: 'assets/frames/morning-anim.webp',
     unlocked: s => s.stats.erudition >= 1e4, svg: () => svgWrap(frameRings('#a99a88', '#b9aede'), '', '0 0 136 136') },
